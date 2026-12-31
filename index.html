@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Gasistas</title>
+<script>/* movimientos: por defecto respeta el sistema de cada uno; el botón del pie lo cambia y queda guardado */
+let QUIETA=matchMedia('(prefers-reduced-motion:reduce)').matches;try{const m=localStorage.getItem('gasmov');if(m)QUIETA=m==='no'}catch(e){}
+document.documentElement.classList.toggle('quieta',QUIETA)</script>
 <script>/* pide las estadísticas ni bien abre la página */
 if(/\/dashboard-lg\//.test(location.pathname))window.DATOS=fetch('/gasistas/',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'')</script>
 <meta name="claude:search" content="Página del equipo de fútbol Gasistas, que juega el torneo Exa: portada con el escudo y la camiseta, último partido, el camino de la E a la A, los históricos y los récords. Aparte están los números: todos los partidos dibujados como bastones, temporadas, goleadores, tarjetas, fichas de cada jugador e historial contra cada rival. Se filtra por año, torneo, categoría, rival, cancha y fecha. Verde, negro y blanco como el escudo.">
@@ -31,7 +34,7 @@ a{color:inherit}button,select,input{font:inherit;color:inherit}button,summary,se
 .w{max-width:1200px;margin:0 auto;padding:0 20px}
 .mut{color:var(--mut)}p{margin:0}
 section{padding:36px 0 8px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.quieta *,.quieta *::before,.quieta *::after{animation:none!important;transition:none!important}
 
 .top{background:#000;color:#fff;position:sticky;top:0;z-index:20}
 .top .w{display:flex;align-items:center;gap:28px}
@@ -84,7 +87,7 @@ section{padding:36px 0 8px}
 .cam a:hover svg{filter:brightness(1.1) drop-shadow(0 0 22px #ffffff8c);transform:scale(1.05)}}
 .cam:has(a:focus-visible):not(:has(a:hover)) a:not(:focus-visible){filter:grayscale(1) brightness(.72) blur(4px)}
 .cam a:focus-visible svg{filter:brightness(1.1) drop-shadow(0 0 22px #ffffff8c)}
-@media(prefers-reduced-motion:reduce){.cam a,.cam svg{transition:none}.cam a:hover svg{transform:none}}
+.quieta .cam a:hover svg{transform:none}
 .franja.ver{background:var(--verde);margin-top:44px}.franja .bt{background:none;border-color:#fff}
 .vid2{max-width:560px;margin-top:14px}
 .yt{position:relative;display:block;aspect-ratio:16/9;background:#000;overflow:hidden}
@@ -267,7 +270,7 @@ tr.l0 td{font-weight:700}tr.tot td{font-weight:700;background:var(--soft)}
 .tanque.ver{opacity:1;visibility:visible;transform:none}
 .tanque svg{grid-area:1/1;height:40px;width:auto;opacity:.32}.tanque .lleno{opacity:1;color:var(--estrella);clip-path:inset(calc(100% - var(--p,0%)) 0 0 0)}
 .tanque:hover{background:var(--verde)}
-@media(prefers-reduced-motion:reduce){.tanque{transition:none}}
+
 footer{background:#000;color:#c9d1c5;margin-top:56px;padding:26px 0}
 #view:focus{outline:0;box-shadow:none}
 .salto{position:fixed;left:12px;top:-80px;z-index:60;background:#fff;color:#000;padding:12px 18px;font-weight:700}.salto:focus{top:12px}
@@ -342,7 +345,7 @@ td a{display:block;padding-block:10px;margin-block:-10px}
 /* 10 foto */
 .vuela{position:fixed;z-index:3;pointer-events:none}
 .vids article:has(iframe){display:block;grid-column:1/-1}.vids .con:has(iframe){display:block}.vids iframe{max-width:900px}.vids article:has(iframe) .tx{margin-top:10px}
-footer .w{display:flex;justify-content:flex-end}
+footer .w{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between}
 </style>
 </head>
 <body>
@@ -370,7 +373,7 @@ footer .w{display:flex;justify-content:flex-end}
 </main>
 <dialog id="visor" aria-label="Fotos del partido"><header><p id="vt"></p><button data-vis="-1" aria-label="Foto anterior">‹</button><button data-vis="1" aria-label="Foto siguiente">›</button><button data-vis="0" aria-label="Cerrar">✕</button></header><img id="vi" alt=""><video id="vv" controls playsinline hidden></video></dialog>
 <dialog id="resu" aria-label="Resumen del año"><div class="hoja"></div></dialog>
-<footer><div class="w"><button class="arriba" data-arriba><svg class="dib" viewBox="0 0 75.2 100.0" aria-hidden="true"><use href="#i-surtidor"/></svg>Volver arriba</button></div></footer>
+<footer><div class="w"><button class="arriba" data-mov></button><button class="arriba" data-arriba><svg class="dib" viewBox="0 0 75.2 100.0" aria-hidden="true"><use href="#i-surtidor"/></svg>Volver arriba</button></div></footer>
 <button class="tanque" id="tanque" data-arriba aria-label="Volver arriba"><svg viewBox="0 0 75.2 100.0" aria-hidden="true"><use href="#i-surtidor"/></svg><svg class="lleno" viewBox="0 0 75.2 100.0" aria-hidden="true"><use href="#i-surtidor"/></svg></button>
 
 <script>
@@ -416,8 +419,8 @@ const VIDEOS={
 /* COPAS: partidos que no están en el Excel. Se ven en Partidos y en la ficha del rival, pero no suman en las estadísticas.
    d: fecha, solo para ordenarlos. x: aclaración del resultado. v: código del video y duración. */
 const COPAS=[
-{d:'2025-11-30',t:'Copa de Campeones',r:'Voraky',gf:3,gc:2,v:['Jv3h1Rf6qtI','31:55']},
-{d:'2025-11-30',t:'Copa de Campeones',r:'Valle Grande',gf:1,gc:1,x:'0-2 en los penales',v:['4VbB1b3UXdo','35:32']},
+{d:'2025-11-30',t:'Copa de Campeones',r:'Voraky',f:'2025-11-30-voraky',gf:3,gc:2,v:['Jv3h1Rf6qtI','31:55']},
+{d:'2025-11-30',t:'Copa de Campeones',r:'Valle Grande',f:'2025-11-30-valle-grande',gf:1,gc:1,x:'0-2 en los penales',v:['4VbB1b3UXdo','35:32']},
 ];
 /* FOTOS: una línea por partido. Las imágenes van en fotos/FECHA/ con los nombres 01.webp, 02.webp, 03.webp...
    d: fecha del partido, n: cantidad de fotos, v: cantidad de videos (v01.mp4, v02.mp4...), c: de quién son las fotos,
@@ -427,12 +430,38 @@ const COPAS=[
 const ARQUEROS=['Briganti, Tomás','Diamante, Nicolás','Meoli, Lucas Pablo'];
 /* TITULOS: año, torneo, categoría y un detalle */
 const TITULOS=[{a:'2013',t:'Clausura',c:'E',x:'5 a 3 en la final contra Equipo Chico'},{a:'2025',t:'Clausura',c:'B',x:'Con ascenso a la A'}];
-/* CAMISETAS: de quién es cada número en las fotos, escrito igual que en los datos. D y M son arqueros.
+/* CAMISETAS: de quién es cada número en las fotos, escrito igual que en los datos. D, G y M son arqueros.
    Los números que no estén acá no se muestran. Para sumar uno: '4':'Apellido, Nombre', */
-const CAMISETAS={'10':'Santocono, Sebastián','7':'Pérez, Federico','11':'Pepe, Juan Ignacio','9':'Schiavoni, Emiliano','5':'Cabañes, Lucas','3':'Rabaglia, Nicolás',D:'Diamante, Nicolás','8':'Spinelli, Marcos','2':'Seijal, Lucas','6':'Ouzande, Tomás',M:'Meoli, Lucas Pablo'};
+const CAMISETAS={'10':'Santocono, Sebastián','7':'Pérez, Federico','11':'Pepe, Juan Ignacio','9':'Schiavoni, Emiliano','5':'Cabañes, Lucas','3':'Rabaglia, Nicolás',D:'Diamante, Nicolás','8':'Spinelli, Marcos','2':'Seijal, Lucas','6':'Ouzande, Tomás',M:'Meoli, Lucas Pablo',G:'Briganti, Tomás'};
+/* CAMISETAS25: lo mismo para 2024 y 2025, que tenían otro plantel. Las camisetas rotaban, por eso algunos van con letra y no con número. */
+const CAMISETAS25={'10':'Santocono, Sebastián','7':'Pérez, Federico','9':'Schiavoni, Emiliano','11':'La Rocca, Leandro','16':'Riveira, Franco','5':'Cabañes, Lucas','17':'Camerlingo, Germán',R:'Raffa, Lucas',V:'Vázquez, Juan Manuel',N:'Nievas Rovea, Marcos',B:'Rabaglia, Nicolás',O:'Ouzande, Tomás',D:'Diamante, Nicolás',Z:'Mercadé, Christian',G:'Briganti, Tomás',J:'Passaglia, Pablo',A:'López Pedraza, Agustín',L:'González, Lautaro',W:'Camerlingo, Germán',M:'Vázquez, Juan Manuel',K:'González, Lautaro'};
 /* QUIENES: fecha del partido, número de foto y camisetas que se leen en ella */
 const QUIENES={
-'2025-11-01':{3:'7',4:'5 7',5:'10 7',7:'7 10 9'},
+'2013-12-14':{2:'7',4:'7',5:'7',6:'7'},
+'2024-08-03':{1:'10 W',2:'10',3:'10 11 7 16 G M W',5:'7',6:'10',7:'7 W',8:'7',9:'7',10:'W',11:'W',12:'16 7',13:'16',14:'16',15:'10',16:'16',17:'16 7',18:'11 16',19:'M',20:'G W',21:'M',22:'10 16 7 G',23:'11 M',25:'16',26:'16',27:'16',28:'M W G',29:'16',30:'G',31:'7 G'},
+'2024-08-17':{1:'10 7 11 Z W A L M'},
+'2024-09-07':{1:'W G',2:'10 G',3:'G',6:'10 G',7:'Z G',8:'Z G',9:'Z G',10:'7',11:'7',12:'11',13:'G',15:'10',16:'10',17:'10',18:'Z',19:'Z',20:'M',21:'G',22:'G',23:'10',24:'10 G',25:'11 10 G',26:'11 M',27:'Z'},
+'2024-09-21':{1:'9 7',2:'7 9',3:'7',4:'17 7',6:'16 G',7:'16 11 G',8:'7 G',9:'7 11',10:'17',11:'17',12:'7',13:'7',14:'16 11',15:'G',16:'G',17:'10',18:'16',19:'7 17'},
+'2024-09-28':{1:'17',2:'9',3:'G',4:'10 G',5:'11 17',7:'17 10',8:'17',9:'7',10:'7',11:'10 G',12:'10 G',13:'11',14:'17 10',15:'9',16:'G',17:'7 G'},
+'2024-10-19':{1:'10 7 11 16 17 Z V G',2:'10 7 11 17 G',3:'17 G',4:'17 V G',5:'17 G',6:'7',7:'V 7',9:'11',11:'G',12:'17 11 G',13:'10',14:'7 10',16:'10',17:'17',18:'17',19:'17',20:'11 G',21:'7',22:'16',23:'16',24:'16',26:'7',27:'Z',28:'Z'},
+'2024-10-26':{1:'7',2:'9',3:'17',4:'10',5:'17 11',6:'9 11',7:'7',8:'7',9:'7',10:'17',11:'9',12:'17',13:'V 7'},
+'2024-11-02':{1:'7',2:'10 11',3:'11',4:'9 11',5:'7',6:'11',7:'K',8:'7',9:'10',10:'7',11:'9 K',12:'11 K',13:'K',14:'Z V 9',15:'11 Z K',16:'9 V 11',17:'11 K',18:'11'},
+'2024-11-16':{1:'7 11 V K',2:'7 11 K',3:'V 7 17 11 K',4:'V 7 16 11 K',6:'17 16',7:'17',8:'17 7',9:'7',10:'7 17',11:'7',12:'7',13:'7'},
+'2025-04-05':{1:'11 G',2:'7',3:'7',5:'9',6:'11',8:'9',9:'7',10:'11',11:'7 G',12:'7 R',14:'L',15:'7',16:'11'},
+'2025-05-31':{1:'10 7 9 11 R A',2:'10 9 R 11 7 16 A L',3:'11 A',4:'9 10',5:'11',6:'11',7:'7 A',9:'7',10:'9 7',11:'R 7 A',12:'7',13:'R',14:'7 R 10',15:'10',16:'10 A',17:'L',18:'L',19:'L',20:'7 11'},
+'2025-06-07':{1:'16 7 A',2:'7 A',3:'7 A',4:'7 10',5:'N',6:'7 9',7:'7',8:'9 A',9:'A',10:'A',11:'N A',12:'A'},
+'2025-06-21':{1:'16',2:'V',3:'7 V',4:'N G',5:'7',6:'16',7:'16 V',8:'G',9:'7 G',10:'V',11:'V',12:'V',13:'7',14:'10',15:'7',16:'16'},
+'2025-08-02':{1:'B',2:'B D',3:'B',4:'7',5:'7 B D',6:'B',7:'9',8:'7',9:'7',10:'7',11:'10',12:'B D',13:'9'},
+'2025-08-23':{1:'O',2:'7 J',3:'N',4:'J',5:'16 7',6:'B',7:'N',8:'7',10:'7 O',11:'7 B',12:'7 9 B J',13:'N',14:'B J',15:'10 B',16:'10 N',17:'N B',18:'10 7 B O'},
+'2025-09-13':{1:'B',2:'B',3:'B',4:'B',5:'10 D',6:'7',7:'D',8:'9 7',9:'7',10:'7',11:'O',12:'B',13:'7 B',14:'9 D',15:'10 9 D'},
+'2025-10-04':{1:'7',2:'10',3:'10',4:'B',5:'B O',6:'10 D',7:'D',8:'9',9:'10 7',10:'10',11:'7 9',12:'O',13:'O',14:'7',15:'7',16:'7',17:'7',18:'9'},
+'2025-10-11':{1:'Z',2:'L',3:'B',4:'N',5:'Z L',6:'B',7:'O',8:'O Z',9:'O Z',10:'N',11:'N',13:'L',14:'O',15:'N',16:'N',17:'O'},
+'2025-11-30-voraky':{1:'16 9 D',2:'7 D',3:'7 9',4:'9 10 16 7',5:'10',6:'B D',8:'9',9:'D',10:'9',11:'10',12:'10 16',13:'D',14:'D',16:'9',18:'5',19:'5',20:'5',22:'5 9',23:'16',24:'B'},
+'2025-11-30-valle-grande':{1:'7',2:'7',3:'16',4:'9',5:'16',6:'16',8:'7',9:'7',11:'D',12:'D',13:'D',14:'9',15:'9',16:'9',17:'D',18:'D',19:'D',20:'16',21:'16',22:'16'},
+'2025-11-01':{1:'D',3:'7 D',4:'5 7 D',5:'10 7 D',6:'D',7:'7 10 9'},
+'2026-03-28':{1:'7',2:'10 G',3:'G',4:'7',5:'3',6:'G',7:'G',8:'7 6 G',10:'3',11:'6',13:'6',14:'6',15:'9',19:'7 10',20:'G',21:'7 6',22:'7',23:'G',24:'G',25:'10 6',28:'7 9 5',29:'2 G',33:'3',34:'2',36:'3',37:'2 G',38:'3 G',39:'3 G',40:'3 G',42:'2'},
+'2026-04-25':{1:'D',2:'D 10',3:'D 5',4:'D 5',6:'9',7:'6',8:'9',10:'D',11:'D'},
+'2026-05-23':{1:'3',2:'9',3:'3',4:'7',5:'G',6:'G',7:'3',8:'7 9',9:'2',10:'2 G',11:'2 10',12:'7'},
 '2026-08-08':{1:'7',2:'7',3:'7',4:'8',5:'8',6:'10',7:'D',8:'8',9:'7',10:'3 D',11:'5',12:'8',13:'D'},
 '2026-08-22':{1:'3',4:'3',6:'10',7:'8 5 2',8:'9',9:'9 D',10:'3 D',11:'10 3',12:'7 3',13:'8',14:'7',15:'5',16:'8',17:'3 D',18:'10 D',19:'10 D',20:'10 D',22:'8',23:'8',24:'8',25:'D',26:'D',27:'D'},
 '2026-09-12':{1:'8',2:'D',3:'5',4:'D',5:'7 D',6:'10 D',7:'8 7',8:'7',9:'8',10:'8',11:'10 8 D',12:'8',14:'2 D',15:'2 D',16:'2',17:'8',18:'2',19:'D'},
@@ -444,7 +473,31 @@ const QUIENES={
 '2026-11-07':{1:'8 7 2',2:'8 7',3:'7',4:'8',5:'2',6:'8',7:'7',8:'7',9:'2',10:'2',11:'2',12:'7',13:'6 3',15:'D',17:'D'}
 };
 const FOTOS=[
+{d:'2013-12-14', n:7, c:'Mundoexa', k:'Campeones de la E', mini:1},
+{d:'2024-08-03', n:32, c:'Mundoexa', mini:1},
+{d:'2024-08-17', n:1, c:'Mundoexa', mini:1},
+{d:'2024-09-07', n:27, c:'Mundoexa', mini:1},
+{d:'2024-09-21', n:19, c:'Mundoexa', mini:1},
+{d:'2024-09-28', n:17, c:'Mundoexa', mini:1},
+{d:'2024-10-19', n:28, c:'Mundoexa', mini:1},
+{d:'2024-10-26', n:13, c:'Mundoexa', mini:1},
+{d:'2024-11-02', n:18, c:'Mundoexa', mini:1},
+{d:'2024-11-16', n:13, c:'Mundoexa', mini:1},
+{d:'2025-04-05', n:17, c:'Mundoexa', mini:1},
+{d:'2025-05-31', n:20, c:'Mundoexa', mini:1},
+{d:'2025-06-07', n:12, c:'Mundoexa', mini:1},
+{d:'2025-06-21', n:16, c:'Mundoexa', mini:1},
+{d:'2025-08-02', n:14, c:'Mundoexa', mini:1},
+{d:'2025-08-23', n:18, c:'Mundoexa', mini:1},
+{d:'2025-09-13', n:15, c:'Mundoexa', mini:1},
+{d:'2025-10-04', n:18, c:'Mundoexa', mini:1},
+{d:'2025-10-11', n:17, c:'Mundoexa', mini:1},
 {d:'2025-11-01', n:11, v:5, k:'Campeones y ascenso a la A', mini:1},
+{d:'2025-11-30-voraky', n:24, c:'Mundoexa', mini:1},
+{d:'2025-11-30-valle-grande', n:22, c:'Mundoexa', mini:1},
+{d:'2026-03-28', n:42, c:'Mundoexa', mini:1},
+{d:'2026-04-25', n:12, c:'Mundoexa', mini:1},
+{d:'2026-05-23', n:12, c:'Mundoexa', mini:1},
 {d:'2026-08-08', n:13, c:'Mundoexa', mini:1},
 {d:'2026-08-22', n:27, c:'Mundoexa', mini:1},
 {d:'2026-09-12', n:21, c:'Mundoexa', mini:1},
@@ -505,21 +558,21 @@ const guan=j=>ARQUEROS.includes(j)?dib('guante','Arquero'):'';
 const DIBU={Goles:'0 0 100 100',Amarillas:'0 0 70 100',Azules:'0 0 70 100',Rojas:'0 0 70 100'};
 const icos=(t,n)=>`<svg class="ic" viewBox="${DIBU[t]}" aria-hidden="true"><use href="#i-${t}"/></svg>`.repeat(n)+`<span class="vo"> ${pl(n,...UNO[t])}</span>`;
 const quien=(m,...ts)=>{const l=ts.flatMap(t=>agrupa(m.e.filter(e=>e.i===t),e=>e.j).map(([j,n])=>`<span><a href="#jugador-${sJ.get(j)}">${esc(nom(j))}</a>${icos(t,n)}</span>`));return l.length?`<span class="qs">${l.join(' ')}</span>`:''};
-const FT=new Map(FOTOS.map(x=>[x.d,x])),arch=(d,i)=>`fotos/${d}/${String(i).padStart(2,'0')}.webp`;
+const fk=m=>m.f||m.d,FT=new Map(FOTOS.map(x=>[x.d,x])),arch=(d,i)=>`fotos/${d}/${String(i).padStart(2,'0')}.webp`;
 const cuantas=x=>pl(x.n,'foto','fotos')+(x.v?' y '+pl(x.v,'video','videos'):''),cred=x=>x.c?'Fotos: '+x.c:'';
 /* el reproductor se carga recién al tocar, para no frenar la página */
 const YT=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname);
 const video=m=>{const x=m.v||VIDEOS[m.d];if(!x)return '';const u=`https://www.youtube.com/watch?v=${x[0]}`;
  return `<div class="vid2"><a class="yt" href="${u}" target="_blank" rel="noopener" data-yt="${x[0]}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${x[0]}/hqdefault.jpg"><span>Ver el partido, ${x[1]}</span></a><p class="mut cred">Video: Mundo EXA. <a href="${u}" target="_blank" rel="noopener">Abrir en YouTube</a></p></div>`};
-const enFoto=(d,n)=>(QUIENES[d]?.[n]||'').split(' ').map(k=>CAMISETAS[k]).filter(j=>j&&sJ.has(j));
+const enFoto=(d,n)=>(QUIENES[d]?.[n]||'').split(' ').map(k=>(d<'2026'?CAMISETAS25:CAMISETAS)[k]).filter(j=>j&&sJ.has(j));
 const fotosDe=new Map();for(const x of [...FOTOS].sort((a,b)=>cmp(b.d,a.d)))for(let n=1;n<=x.n;n++)for(const j of enFoto(x.d,n))fotosDe.set(j,[...(fotosDe.get(j)||[]),{d:x.d,n}]);
 const mini=(x,i,m,de)=>{const f=Math.ceil((x.n+(x.v||0))/4),q=i<x.n?enFoto(x.d,i+1).map(nom):[];return `<button data-foto="${x.d}" data-n="${i+1}"${de?` data-de="${sJ.get(de)}"`:''}${i>=x.n?' class="vid"':''} aria-label="${i<x.n?`Foto ${i+1} de ${x.n}`:`Video ${i-x.n+1} de ${x.v}`} contra ${esc(m.r)}${q.length?'. '+esc(q.join(', ')):''}" style="background-image:url(${x.mini?`fotos/${x.d}/mini.webp`:arch(x.d,i+1)});background-size:${x.mini?`400% ${f*100}%`:'cover'};background-position:${x.mini?`${(i%4)/3*100}% ${f>1?Math.floor(i/4)/(f-1)*100:0}%`:'center'}"></button>`};
 const grilla=(l,txt)=>`<div class="gal${l.length>12?' corta':''}">${l.join('')}</div>${l.length>12?`<button class="bt" data-album>${txt||'Ver las '+l.length}</button>`:''}`;
-const galeria=(m,de)=>{const x=FT.get(m.d);if(!x)return '';const T=x.n+(x.v||0),l=Array.from({length:T},(_,i)=>i).filter(i=>!de||i<x.n&&enFoto(x.d,i+1).includes(de)).map(i=>mini(x,i,m,de));
+const galeria=(m,de)=>{const x=FT.get(fk(m));if(!x)return '';const T=x.n+(x.v||0),l=Array.from({length:T},(_,i)=>i).filter(i=>!de||i<x.n&&enFoto(x.d,i+1).includes(de)).map(i=>mini(x,i,m,de));
  return grilla(l,x.v&&!de?'Ver todo':'')+(x.c?`<p class="mut cred">${esc(cred(x))}</p>`:'')};
 const detalle=m=>([quien(m,'Goles'),quien(m,'Amarillas','Azules','Rojas')].filter(x=>x).map(x=>`<p>${x}</p>`).join('')||'<p>Sin goles ni tarjetas cargados con nombre.</p>')+video(m)+galeria(m);
 const X=COPAS.map(m=>({...m,a:m.d.slice(0,4),s:m.gf>m.gc?'G':m.gf<m.gc?'P':'E'}));
-const copa=(m,tit)=>`<details class="pt"><summary><span class="r ${m.s}" title="${{G:'Ganado',E:'Empatado',P:'Perdido'}[m.s]}">${m.s}</span><span><b>${esc(tit||m.r)}</b><span class="tg">${m.x?`<em>${esc(m.x)}</em>`:''}<em>Partido completo</em></span><small>${esc(m.t)} ${m.a}</small></span><span class="num">${m.gf} - ${m.gc}</span></summary><div class="mas"><p>Este partido no suma en las estadísticas.</p>${video(m)}${sR.has(m.r)?`<p class="mut" style="margin-top:12px"><a href="#rival-${sR.get(m.r)}">Historial contra ${esc(m.r)}</a></p>`:''}</div></details>`;
+const copa=(m,tit)=>`<details class="pt"><summary><span class="r ${m.s}" title="${{G:'Ganado',E:'Empatado',P:'Perdido'}[m.s]}">${m.s}</span><span><b>${esc(tit||m.r)}</b><span class="tg">${m.x?`<em>${esc(m.x)}</em>`:''}<em>Partido completo</em>${FT.has(fk(m))?`<em>${cuantas(FT.get(fk(m)))}</em>`:''}</span><small>${esc(m.t)} ${m.a}</small></span><span class="num">${m.gf} - ${m.gc}</span></summary><div class="mas"><p>Este partido no suma en las estadísticas.</p>${video(m)}${galeria(m)}${sR.has(m.r)?`<p class="mut" style="margin-top:12px"><a href="#rival-${sR.get(m.r)}">Historial contra ${esc(m.r)}</a></p>`:''}</div></details>`;
 const partido=(m,sub,tit)=>`<details class="pt"><summary><span class="r ${m.s}" title="${{G:'Ganado',E:'Empatado',P:'Perdido'}[m.s]}">${m.s}</span><span><b>${esc(tit||m.r)}${m.ff==='Final'&&m.s==='G'?dib('copa','Final ganada'):''}${FT.get(m.d)?.k?dib('copa'):''}</b>${FT.has(m.d)||VIDEOS[m.d]?`<span class="tg">${FT.get(m.d)?.k?`<em>${esc(FT.get(m.d).k)}</em>`:''}${VIDEOS[m.d]?'<em>Partido completo</em>':''}${FT.has(m.d)?`<em>${cuantas(FT.get(m.d))}</em>`:''}</span>`:''}<small>${sub||`${dia(m)}, ${esc(comp(m))}, ${esc(fech(m))}`}</small></span><span class="num">${m.gf} - ${m.gc}</span></summary><div class="mas">${detalle(m)}<p class="mut">${esc(cancha(m))}. <a href="#rival-${sR.get(m.r)}">Historial contra ${esc(m.r)}</a></p></div></details>`;
 const ranking=(rows,href,mx=Math.max(1,...rows.map(r=>r[1])))=>{return `<ol class="rk">${rows.map(([n,v,l,p],i)=>`<li><a href="#${href(n)}"><span class="o">${p??i+1}</span><b>${esc(l||n)}${guan(n)}</b><span><i style="--v:${v/mx*100}"></i></span><span class="num">${v}</span></a></li>`).join('')}</ol>`};
 const porAno=(rows,mx,txt,clic)=>`<div class="anos">${rows.map(([a,v])=>`<button ${clic?`data-ano="${a}" aria-pressed="${S.y===a}" title="Ver solo ${a}"`:'disabled style="cursor:default;color:inherit"'}>${txt(v)}<i style="--v:${v/mx*100}"></i>${a}</button>`).join('')}</div>`;
@@ -556,9 +609,9 @@ function records(ms,todos){
   const rv=[...new Set(ms.map(m=>m.r))].map(r=>({r,...stats(ms.filter(m=>m.r===r))})),mejor=f=>[...rv].sort((a,b)=>b[f]-a[f]||a.pj-b.pj||cmp(a.r,b.r))[0],cu=mejor('pp'),pa=mejor('pg'),mas=mejor('pj');
   const an=[...new Set(ms.map(m=>m.a))].map(a=>({a,...stats(ms.filter(m=>m.a===a))})).filter(x=>x.pj>=5),ef=[...an].sort((a,b)=>b.ef-a.ef)[0],go=[...an].sort((a,b)=>b.gf-a.gf)[0];
   const ga=agrupa(ms.flatMap(m=>m.e).filter(e=>e.i==='Goles'&&e.j!=='NO IDENTIFICADO'),e=>e.m.a+'|'+e.j)[0];
-  h+=(lo?it('El partido con más goles',`${lo.gf} - ${lo.gc}`,`${aR(lo.r)}, ${dia(lo)}`):'')+(rs.length>1?it('Partidos sin ganar',rs.length,de(rs)):'')
+  h+=(lo?it('El partido con más goles',`${lo.gf} - ${lo.gc}`,`${aR(lo.r)}, ${dia(lo)}`):'')
   +(tr&&tr[1]>1?it('Partidos con tres goles o más',tr[1],aJ(tr[0])):'')+(ga&&an.length>1?it('Más goles en un año',ga[1],`${aJ(ga[0].slice(5))}, ${ga[0].slice(0,4)}`):'')
-  +(cu&&cu.pp>1?it('El rival que más nos ganó',cu.pp,`${aR(cu.r)}, en ${cu.pj} partidos`):'')+(pa&&pa.pg>1?it('Al que más le ganamos',pa.pg,`${aR(pa.r)}, en ${pa.pj} partidos`):'')+(mas&&mas.pj>2?it('El rival más repetido',mas.pj,`${aR(mas.r)}, ${mas.pg} ganados y ${mas.pp} perdidos`):'')
+  +(pa&&pa.pg>1?it('Al que más le ganamos',pa.pg,`${aR(pa.r)}, en ${pa.pj} partidos`):'')+(mas&&mas.pj>2?it('El rival más repetido',mas.pj,`${aR(mas.r)}, ${mas.pg} ganados y ${mas.pp} perdidos`):'')
   +(an.length>1?it('El mejor año',ef.a,`${pct(ef.ef)} de efectividad`)+it('El año con más goles',go.gf,`${go.a}, en ${go.pj} partidos`):'')}
  return `<dl class="rec">${h}</dl>`}
 
@@ -652,7 +705,7 @@ function jugadores(){
  ${sin&&!S.q?`<p class="nota">Además hay ${pl(sin,...UNO[S.int])} sin jugador identificado.</p>`:''}</section>
  ${rows.length?`<section><h2>Todos los números</h2>${ordenable(f?'jf':'j',cols,rows,f?1:2)}<p class="nota">${f?'Los partidos jugados y los promedios no aparecen con filtros, porque en el Excel los PJ se cargan como total histórico.':'Tocá un encabezado para ordenar o un nombre para ver su ficha.<span class="solo-celu">Deslizá la tabla para ver más columnas.</span>'}</p></section>`:''}`}
 
-const MF=new Map(FOTOS.map(x=>[x.d,C.find(m=>m.d===x.d)]));
+const MF=new Map(FOTOS.map(x=>[x.d,C.find(m=>m.d===x.d)||X.find(m=>m.f===x.d)]));
 function jugador(j){
  const ev=E.filter(e=>e.j===j&&pasa(e.m)),f=hay(),p=PJ.get(j),t=TIPOS.map(i=>suma(ev.filter(e=>e.i===i))),g=ev.filter(e=>e.i==='Goles'),u=i=>UNO[TIPOS[i]][t[i]===1?0:1];
  const an=[...new Set(C.map(m=>m.a))].map(a=>[a,suma(g.filter(e=>e.m.a===a))]),i0=an.findIndex(x=>x[1]),i1=an.findLastIndex(x=>x[1]),ar=an.slice(i0,i1+1);
@@ -687,11 +740,11 @@ function rival(r){
 function multimedia(){
  const jun=(v,f)=>{const g=new Map();for(const x of v){const k=f(x);g.set(k,[...(g.get(k)||[]),x])}return [...g]};
  const todo=[...C.filter(m=>VIDEOS[m.d]||FT.has(m.d)),...X].sort((a,b)=>cmp(b.d,a.d)),tor=m=>m.a+'|'+(m.v?m.t:comp(m)),q=S.mt||'',pj=S.mj||'',vf=pj?'fotos':S.mv||'';
- const vs=todo.filter(m=>(!q||q===m.a||q===tor(m))&&(vf!=='fotos'||FT.has(m.d))&&(!pj||(fotosDe.get(pj)||[]).some(x=>x.d===m.d))&&(vf!=='videos'||m.v||VIDEOS[m.d]));
- const uno=m=>{const x=vf!=='fotos'&&(m.v||VIDEOS[m.d]),f=vf!=='videos'&&!m.v&&FT.get(m.d),c=m.v?m.x||'':`${/^\d+$/.test(m.ff)?'Fecha\u00a0'+m.ff:esc(m.ff)}, ${dia(m)}`;
-  return `<article class="${f?'con':''}${x?'':' solo'}">${x?`<a class="yt" href="https://www.youtube.com/watch?v=${x[0]}" target="_blank" rel="noopener" data-yt="${x[0]}" data-m="${m.gf} - ${m.gc}" aria-label="Ver el partido contra ${esc(m.r)}, ${esc(comp2(m))}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${x[0]}/hqdefault.jpg"><span>${x[1]}</span></a>`:''}<div class="tx"><h4>${esc(m.r)}, ${m.gf} - ${m.gc}</h4><small>${c}${f?`${c?'. ':''}${f.k?esc(f.k)+'. ':''}${(pj?pl(fotosDe.get(pj).filter(y=>y.d===m.d).length,'foto','fotos'):cuantas(f)).replace(/(\d) /g,'$1\u00a0')}`:''}</small></div>${f?`<div class="alb">${galeria(m,pj)}</div>`:''}</article>`};
+ const vs=todo.filter(m=>(!q||q===m.a||q===tor(m))&&(vf!=='fotos'||FT.has(fk(m)))&&(!pj||(fotosDe.get(pj)||[]).some(x=>x.d===fk(m)))&&(vf!=='videos'||m.v||VIDEOS[m.d]));
+ const uno=m=>{const x=vf!=='fotos'&&(m.v||VIDEOS[m.d]),f=vf!=='videos'&&FT.get(fk(m)),c=m.v?m.x||'':`${/^\d+$/.test(m.ff)?'Fecha\u00a0'+m.ff:esc(m.ff)}, ${dia(m)}`;
+  return `<article class="${f?'con':''}${x?'':' solo'}">${x?`<a class="yt" href="https://www.youtube.com/watch?v=${x[0]}" target="_blank" rel="noopener" data-yt="${x[0]}" data-m="${m.gf} - ${m.gc}" aria-label="Ver el partido contra ${esc(m.r)}, ${esc(comp2(m))}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${x[0]}/hqdefault.jpg"><span>${x[1]}</span></a>`:''}<div class="tx"><h4>${esc(m.r)}, ${m.gf} - ${m.gc}</h4><small>${c}${f?`${c?'. ':''}${f.k?esc(f.k)+'. ':''}${(pj?pl(fotosDe.get(pj).filter(y=>y.d===fk(m)).length,'foto','fotos'):cuantas(f)).replace(/(\d) /g,'$1\u00a0')}`:''}</small></div>${f?`<div class="alb">${galeria(m,pj)}</div>`:''}</article>`};
  return `<section class="mult"><h1>Multimedia</h1><div class="fila"><select class="bt" id="mt" aria-label="Año y torneo"><option value="">Todos los torneos</option>${jun(todo,m=>m.a).map(([a,v])=>`<optgroup label="${a}"><option value="${a}"${q===a?' selected':''}>Todo ${a}</option>${jun(v,tor).map(([k])=>`<option value="${esc(k)}"${q===k?' selected':''}>${esc(k.replace('|',', '))}</option>`).join('')}</optgroup>`).join('')}</select><select class="bt" id="mj" aria-label="Fotos de un jugador"><option value="">Todos los jugadores</option>${[...fotosDe.keys()].sort((a,b)=>cmp(nom(a),nom(b))).map(j=>`<option value="${esc(j)}"${pj===j?' selected':''}>${esc(nom(j))} (${fotosDe.get(j).length})</option>`).join('')}</select>${[['','Todo'],['videos','Partidos completos'],['fotos','Fotos']].map(([k,l])=>`<button class="bt" data-mv="${k}" aria-pressed="${vf===k}">${l}</button>`).join('')}</div>
- ${vs.length?jun(vs,m=>m.a).map(([a,v])=>`<h2 class="ano">${a}</h2>${jun(v,tor).map(([k,w])=>`<h3>${esc(k.split('|')[1])}</h3><div class="vids">${w.map(uno).join('')}</div>`).join('')}`).join(''):`<p class="lead" style="padding-top:26px">No hay ${pj?'fotos de '+esc(nom(pj)):vf==='fotos'?'fotos':'partidos grabados'} de ese torneo.</p>`}${vf==='fotos'?'':'<p class="mut cred">Videos: Mundo EXA.</p>'}</section>`}
+ ${vs.length?jun(vs,m=>m.a).map(([a,v])=>`<h2 class="ano">${a}</h2>${jun(v,tor).map(([k,w])=>`<h3>${esc(k.split('|')[1])}</h3><div class="vids">${w.map(uno).join('')}</div>`).join('')}`).join(''):`<p class="lead" style="padding-top:26px">No hay ${pj?'fotos de '+esc(nom(pj)):vf==='fotos'?'fotos':'partidos grabados'} de ese torneo.</p>`}${vf!=='fotos'&&vs.some(m=>m.v||VIDEOS[m.d])?'<p class="mut cred">Videos: Mundo EXA.</p>':''}</section>`}
 const comp2=m=>m.v?m.t+' '+m.a:comp(m)+', '+dia(m);
 
 /* bastones */
@@ -751,7 +804,8 @@ document.addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
  if(b.id==='mf'){$('#panel').hidden=!$('#panel').hidden;b.setAttribute('aria-expanded',!$('#panel').hidden)}
  else if(d.foto){vs=d.de?(fotosDe.get(deJ.get(d.de))||[]).filter(x=>ruta[0]!=='jugador'||pasa(MF.get(x.d))).filter(x=>ruta[0]!=='multimedia'||b.closest('.mult').querySelector(`[data-foto="${x.d}"]`)):null;ver(d.foto,+d.n)}
- else if('arriba' in d){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});if(!ev.detail)document.querySelector('.top a').focus({preventScroll:true})}
+ else if('mov' in d){try{localStorage.setItem('gasmov',QUIETA?'si':'no')}catch(e){}scrollTo(0,0);location.reload()}
+ else if('arriba' in d){scrollTo({top:0,behavior:QUIETA?'auto':'smooth'});if(!ev.detail)document.querySelector('.top a').focus({preventScroll:true})}
  else if('mv' in d){S.mv=d.mv;S.mj='';repinta(`[data-mv="${d.mv}"]`)}
  else if('album' in d){const l=b.previousElementSibling,n=[...l.children].findIndex(e=>!e.offsetWidth);l.classList.remove('corta');b.remove();l.children[Math.max(n,0)].focus()}
  else if(d.vis)+d.vis?pasaF(+d.vis):V.close();
@@ -779,7 +833,7 @@ document.addEventListener('input',ev=>{const t=ev.target,d=t.closest('#panel det
 let vd='',vn=1,vs=null;const V=$('#visor');
 /* vs: si se abrió desde un jugador, las flechas pasan solo por sus fotos */
 const pasaF=k=>{if(!vs)return ver(vd,vn+k);const i=vs.findIndex(x=>x.d===vd&&x.n===vn),x=vs[(i+k+vs.length)%vs.length];ver(x.d,x.n)};
-function ver(d,n){const x=FT.get(d),m=M.find(m=>m.d===d),T=x.n+(x.v||0),im=$('#vi'),vv=$('#vv');vd=d;vn=(n-1+T)%T+1;const es=vn>x.n,t=es?`video ${vn-x.n} de ${x.v}`:`foto ${vn} de ${x.n}`;
+function ver(d,n){const x=FT.get(d),m=M.find(m=>m.d===d)||X.find(m=>m.f===d),T=x.n+(x.v||0),im=$('#vi'),vv=$('#vv');vd=d;vn=(n-1+T)%T+1;const es=vn>x.n,t=es?`video ${vn-x.n} de ${x.v}`:`foto ${vn} de ${x.n}`;
  vv.pause();im.hidden=es;vv.hidden=!es;if(es){vv.src=`fotos/${d}/v${String(vn-x.n).padStart(2,'0')}.mp4`;vv.play().catch(()=>{})}else{vv.removeAttribute('src');im.src=arch(d,vn);im.alt=`Gasistas contra ${m.r}, ${t}`}
  $('#vt').innerHTML=`Gasistas ${m.gf} - ${m.gc} ${esc(m.r)}<br><span style="font-weight:400">${dia(m)}, ${t}${x.c?'. '+esc(cred(x)):''}</span>${!es&&enFoto(d,vn).length?`<br><span class="qf">${enFoto(d,vn).map(j=>`<a href="#jugador-${sJ.get(j)}">${esc(nom(j))}</a>`).join('')}</span>`:''}`;
  if(!V.open)V.showModal();if(!V.contains(document.activeElement)||document.activeElement===V||document.activeElement.closest('.qf'))V.querySelector('[data-vis="1"]').focus();if(vn<x.n)new Image().src=arch(d,vn+1)}
@@ -794,6 +848,7 @@ $('#tot').textContent=M.length;
 $('#tor2').src=$('#tor').src;
 const hoy=C.filter(m=>m.t!=='UEFA').pop().c;$('#hoy').after('Hoy, en la '+hoy+'.');
 const ic=document.createElement('link');ic.rel='icon';ic.href=$('#esc').src;document.head.append(ic);
+document.querySelector('[data-mov]').textContent=QUIETA?'Activar movimientos':'Quitar movimientos';
 window.GAS={C,partido,dia,comp,fech,cancha,get vd(){return vd},get vn(){return vn}};
 panel();ir();
 })();
@@ -801,7 +856,7 @@ panel();ir();
 <script>
 /* ===== movimientos ===== */
 (()=>{
-const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],B=document.body,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],B=document.body,reduce=QUIETA;
 /* con 'reducir movimiento' queda solo el partido al azar, sin animar */
 B.classList.add(...(reduce?[7]:[1,2,3,4,5,6,7,9,10,11,12]).map(n=>'fx'+n));
 const on=n=>B.classList.contains('fx'+n),celu=()=>matchMedia('(hover:none)').matches||innerWidth<=820,espera=t=>new Promise(r=>setTimeout(r,t));
