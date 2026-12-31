@@ -7,7 +7,8 @@
 let QUIETA=matchMedia('(prefers-reduced-motion:reduce)').matches;try{const m=localStorage.getItem('gasmov');if(m)QUIETA=m==='no'}catch(e){}
 document.documentElement.classList.toggle('quieta',QUIETA)</script>
 <script>/* pide las estadísticas ni bien abre la página */
-if(/\/dashboard-lg\//.test(location.pathname))window.DATOS=fetch('/gasistas/',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'')</script>
+/* funciona en cualquier dirección de Gasistas: los datos salen siempre de la misma página */
+if(/\/dashboard-lg\/|gasistas/.test(location.host+location.pathname))window.DATOS=fetch('https://santocono.github.io/gasistas/',{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'')</script>
 <meta name="claude:search" content="Página del equipo de fútbol Gasistas, que juega el torneo Exa: portada con el escudo y la camiseta, último partido, el camino de la E a la A, los históricos y los récords. Aparte están los números: todos los partidos dibujados como bastones, temporadas, goleadores, tarjetas, fichas de cada jugador e historial contra cada rival. Se filtra por año, torneo, categoría, rival, cancha y fecha. Verde, negro y blanco como el escudo.">
 <meta name="description" content="La página de Gasistas. En el Exa desde 2011: partidos, jugadores, rivales e historia.">
 <meta property="og:title" content="Gasistas">
@@ -474,7 +475,7 @@ const COPAS=[
 const ARQUEROS=['Briganti, Tomás','Diamante, Nicolás','Meoli, Lucas Pablo'];
 /* TITULOS: año, torneo, categoría y un detalle */
 /* CASACAS: a = año que abre en Multimedia, p = año que abre en Partidos (todavía sin fotos), y = cartel, x = una línea, e:1 = tiene espalda (img/casaca-ID-espalda.webp). La imagen es img/casaca-ID.webp */
-const CASACAS=[{id:'2007',e:1,a:'2013',y:'2007',x:'Con esta ganamos el primer título, en 2013'},{id:'2009',y:'2009',x:'La blanca de la banda verde'},{id:'2012',p:'2012',y:'2012',x:'La chomba, mitad verde y mitad negra'},{id:'2015',p:'2015',y:'2015',x:'Verde y negra, de bastones anchos'},{id:'2017',p:'2017',y:'2017',x:'La flúor'},{id:'2019',e:1,p:'2019',y:'2019',x:'La blanca con la franja de puntitos'},{id:'2022',e:1,p:'2022',y:'2022',x:'La verde, con el dibujo en el pecho'},{id:'2024',e:1,a:'2024',y:'2024',x:'La de las bandas'},{id:'2026',e:1,a:'2026',y:'2026',x:'La negra, ya con las dos estrellas'},{id:'2027',e:1,y:'2027',x:'La que se viene'}];
+const CASACAS=[{id:'2007',e:1,a:'2013',y:'2007',x:'Con esta ganamos el primer título, en 2013'},{id:'2009',e:1,y:'2009',x:'La blanca de la banda verde'},{id:'2012',e:1,p:'2012',y:'2012',x:'La chomba, mitad verde y mitad negra'},{id:'2015',e:1,p:'2015',y:'2015',x:'Verde y negra, de bastones anchos'},{id:'2017',e:1,p:'2017',y:'2017',x:'La flúor'},{id:'2019',e:1,p:'2019',y:'2019',x:'La blanca con la franja de puntitos'},{id:'2022',e:1,p:'2022',y:'2022',x:'La verde, con el dibujo en el pecho'},{id:'2024',e:1,a:'2024',y:'2024',x:'La de las bandas'},{id:'2026',e:1,a:'2026',y:'2026',x:'La negra, ya con las dos estrellas'},{id:'2027',e:1,y:'2027',x:'La que se viene'}];
 const TITULOS=[{a:'2013',t:'Clausura',c:'E',x:'5 a 3 en la final contra Equipo Chico'},{a:'2025',t:'Clausura',c:'B',x:'Con ascenso a la A'}];
 /* CAMISETAS: de quién es cada número en las fotos, escrito igual que en los datos. D, G y M son arqueros.
    Los números que no estén acá no se muestran. Para sumar uno: '4':'Apellido, Nombre', */
