@@ -384,6 +384,19 @@ footer .w{display:flex;justify-content:flex-end}
 .morf{position:relative;height:min(80vw,400px);margin-top:10px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.morf:active{cursor:grabbing}
 .morf .an{position:absolute;inset:0;display:grid;place-items:center;font:800 min(52vw,410px)/1 "Sofia Sans Extra Condensed",sans-serif;color:#10140e14;overflow:hidden;white-space:nowrap}
 .morf .gi{position:absolute;inset:0}.morf img{position:absolute;left:50%;top:0;height:100%;width:auto;transform:translateX(-50%);pointer-events:none;visibility:hidden;-webkit-user-drag:none}
+/* tanteador */
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.tant{--c:min(58px,calc((min(100vw,1180px) - 76px)/var(--n)));display:grid;gap:calc(var(--c)*.16);width:max-content;max-width:100%;margin:18px 0 22px;padding:calc(var(--c)*.3);background:#1b1f19;border-radius:6px}
+.tant div{display:flex;gap:calc(var(--c)*.07)}
+.fl{position:relative;flex:none;width:calc(var(--c)*.93);height:calc(var(--c)*1.55);font:800 calc(var(--c)*1.36)/calc(var(--c)*1.55) "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;color:#fff;text-align:center;perspective:220px}
+.fl.go{color:#f9e31c}.fl:not(.go)+.go{margin-left:calc(var(--c)*.3)}
+.fl s{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#31372e;text-decoration:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fl s:nth-child(odd){top:0;border-radius:3px 3px 0 0}.fl s:nth-child(even){bottom:0;border-radius:0 0 3px 3px;background:#2a2f27}
+.fl u{display:block;text-decoration:none}.fl s:nth-child(even) u{margin-top:calc(var(--c)*-.775)}
+.fl s:nth-child(3){transform-origin:50% 100%;transform:rotateX(-90deg)}.fl s:nth-child(4){transform-origin:50% 0;transform:rotateX(90deg)}
+.fl:after{content:"";position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:#10140e;z-index:3}
+/* tela */
+.morf .pano{position:absolute;left:50%;top:50%;height:105.263%;aspect-ratio:1.0717;transform:translate(-50%,-50%);opacity:0;pointer-events:none}.morf .tl .pano{opacity:1}.morf .tl img{opacity:0}
 .morf .so{position:absolute;left:50%;bottom:-8px;width:min(46vw,330px);height:22px;transform:translateX(-50%);background:radial-gradient(closest-side,#0005,#0000)}
 .mfp{display:grid;justify-items:center;text-align:center;margin-top:20px}.mfp b{font:800 54px/1 "Sofia Sans Extra Condensed",sans-serif}.mfp p{margin:4px 0 14px;font-size:18px;min-height:1.4em}.mfp .fila{justify-content:center;min-height:48px}
 .franja.lino .bt{color:#10140e;border-color:#10140e}.franja.lino .bt:hover{background:#10140e;color:#fff}
@@ -521,7 +534,7 @@ const TITULOS=[{a:'2013',t:'Clausura',c:'E',x:'5 a 3 en la final contra Equipo C
    Los números que no estén acá no se muestran. Para sumar uno: '4':'Apellido, Nombre', */
 const CAMISETAS={'10':'Santocono, Sebastián','7':'Pérez, Federico','11':'Pepe, Juan Ignacio','9':'Schiavoni, Emiliano','5':'Cabañes, Lucas','3':'Rabaglia, Nicolás',D:'Diamante, Nicolás','8':'Spinelli, Marcos','2':'Seijal, Lucas','6':'Ouzande, Tomás',M:'Meoli, Lucas Pablo',G:'Briganti, Tomás'};
 /* CAMISETAS25: lo mismo para 2024 y 2025, que tenían otro plantel. Las camisetas rotaban, por eso algunos van con letra y no con número. */
-const CAMISETAS25={'10':'Santocono, Sebastián','7':'Pérez, Federico','9':'Schiavoni, Emiliano','11':'La Rocca, Leandro','16':'Riveira, Franco','5':'Cabañes, Lucas','17':'Camerlingo, Germán',R:'Raffa, Lucas',V:'Vázquez, Juan Manuel',N:'Nievas Rovea, Marcos',B:'Rabaglia, Nicolás',O:'Ouzande, Tomás',D:'Diamante, Nicolás',Z:'Mercadé, Christian',G:'Briganti, Tomás',J:'Passaglia, Pablo',A:'López Pedraza, Agustín',L:'González, Lautaro',W:'Camerlingo, Germán',M:'Vázquez, Juan Manuel',K:'González, Lautaro',F:'Falistocco, Emiliano',P:'Prado, Martín',E:'Oroña, Javier',I:'Percivati, Leandro'};
+const CAMISETAS25={'10':'Santocono, Sebastián','7':'Pérez, Federico','9':'Schiavoni, Emiliano','11':'La Rocca, Leandro','16':'Riveira, Franco','5':'Cabañes, Lucas','17':'Camerlingo, Germán',R:'Raffa, Lucas',V:'Vázquez, Juan Manuel',N:'Nievas Rovea, Marcos',B:'Rabaglia, Nicolás',O:'Ouzande, Tomás',D:'Diamante, Nicolás',Z:'Mercadé, Christian',G:'Briganti, Tomás',J:'Passaglia, Pablo',A:'López Pedraza, Agustín',L:'González, Lautaro',W:'Camerlingo, Germán',M:'Vázquez, Juan Manuel',K:'González, Lautaro',F:'Falistocco, Emiliano',P:'Prado, Martín',E:'Oroña, Javier',I:'Percivati, Leandro',U:'Guccione, Maximiliano'};
 /* QUIENES: fecha del partido, número de foto y camisetas que se leen en ella */
 const QUIENES={
 '2012-04-14':{1:'10',6:'11',8:'11 10',9:'11',15:'10',17:'10 P',20:'10 F',21:'9'},
@@ -611,6 +624,8 @@ const QUIENES={
 '2026-10-24':{1:'7 D',3:'8',4:'3',6:'3 D',7:'D',9:'3 D',10:'3 D',11:'10 D',12:'5',13:'3 D',14:'8',15:'3',16:'5',17:'3',18:'3',20:'5',22:'3 D',23:'5',24:'5',27:'3 7 9',28:'7 10',29:'3 D',30:'D',31:'3 5',32:'7 10',35:'8',36:'8',37:'8',38:'8 7',39:'7',40:'3 D',41:'9 8 3 D',42:'5',43:'D',44:'5 D',45:'5 3'},
 '2026-11-07':{1:'8 7 2',2:'8 7',3:'7',4:'8',5:'2',6:'8',7:'7',8:'7',9:'2',10:'2',11:'2',12:'7',13:'6 3',15:'D',17:'D'}
 };
+/* nombres confirmados por Lucas */
+[["2013-10-14",1,"V"],["2013-10-19",36,"I"],["2013-12-14",1,"V 7 11 I"],["2013-12-14",67,"F"],["2013-12-14",71,"7"],["2013-12-14",84,"V"],["2013-12-14",94,"I"],["2013-12-14",121,"V 7 11 I"],["2013-12-14",123,"11"],["2014-05-03",20,"I"],["2014-05-17",1,"9 10 11 F V P I 7"],["2014-07-19",24,"V"],["2014-07-19",42,"9 V"],["2014-07-26",40,"7 11 V"],["2014-10-11",4,"U"],["2014-10-25",13,"U"],["2014-10-25",27,"V"],["2014-11-15",6,"V"],["2014-11-15",16,"V"],["2014-11-15",19,"F"],["2015-03-28",28,"F"],["2015-03-28",41,"7"],["2015-03-28",43,"V"],["2016-06-18",4,"I V"],["2016-06-18",45,"10 F"],["2016-06-18",60,"11"],["2016-06-25",11,"V"],["2016-06-25",12,"I"],["2016-06-25",14,"10"],["2016-06-25",15,"7"],["2016-07-09",7,"11"],["2016-07-23",5,"7"],["2016-09-17",10,"7"],["2016-11-12",4,"V"],["2017-03-25",47,"7"],["2017-05-25",3,"F"],["2017-05-25",41,"G"],["2017-05-25",50,"E"],["2017-11-18",7,"E"],["2018-03-10",13,"16"],["2018-03-24",1,"V 9 10 11 7 F 16"],["2018-06-16",7,"E"],["2024-08-03",3,"10 11 7 16 G M W"],["2024-09-07",19,"Z"],["2025-04-05",4,"V"],["2025-04-05",12,"7 R"],["2025-04-05",14,"L"],["2025-05-31",1,"10 7 9 11 R A"],["2025-05-31",2,"10 9 R 11 7 16 A L"],["2025-08-23",9,"16"],["2025-10-11",9,"O Z"],["2025-11-01",1,"D 5"],["2025-11-01",5,"10 7 D J 11 N O"],["2026-05-23",5,"G"],["2026-09-26",4,"8 M"],["2026-10-03",8,"7 11"]].forEach(([d,n,q])=>{(QUIENES[d]??={})[n]=q});
 const FOTOS=[
 {d:'2012-04-14', n:28, c:'Guga Fotos del Exa', mini:1},
 {d:'2012-04-28', n:93, c:'Guga Fotos del Exa', mini:1},
@@ -897,7 +912,7 @@ function inicio(){
  const gT=agrupa(E.filter(e=>e.i==='Goles'&&e.j!=='NO IDENTIFICADO'),e=>e.j)[0];
  const pu=(h,n,b,x)=>`<a href="#${h}"><span class="num">${n}</span><span><b>${b}</b>${x}</span></a>`;
  const ry0=u.a,ro=stats(C.filter(m=>m.a===ry0)),rf=FOTOS.filter(x=>x.d.slice(0,4)===ry0).reduce((a,x)=>a+x.n,0);
- return `${unDia()}<div class="franja"><h2>Último partido</h2><div class="mar"><span class="num">Gasistas</span><span class="num go">${u.gf} - ${u.gc}</span><span class="num">${esc(u.r)}</span></div>
+ return `${unDia()}<div class="franja"><h2>Último partido</h2><p class="oculto">Gasistas ${u.gf}, ${esc(u.r)} ${u.gc}</p>${tablero(u)}
  <div class="pie2"><div>${quien(u,'Goles')?`${quien(u,'Goles')}<br>`:''}${dia(u)}, ${esc(comp(u))}, ${esc(fech(u))}. ${esc(cancha(u))}</div><div class="ul"><span>Los últimos cinco</span>${C.slice(-5).map(m=>`<span class="r ${m.s}" title="${esc(m.r)}, ${m.gf} - ${m.gc}">${m.s}</span>`).join('')}</div></div></div>
  ${ANOS.includes(ry0)?`<div class="franja ver anio"><div><h2>El ${ry0} de Gasistas</h2><p>${pl(ro.pj,'partido','partidos')}, ${ro.gf} goles${rf?` y ${rf} fotos`:''}, en menos de un minuto.</p></div><a class="bt" href="#resumen-${ry0}">Ver el resumen</a></div>`:''}
  <section class="ulf"><h2>Las últimas fotos</h2><p class="lead">${esc(uf.r)}, ${uf.gf} - ${uf.gc}. ${esc(comp(uf))}, ${dia(uf)}.</p><div class="gal">${Array.from({length:Math.min(8,ff.n)},(_,i)=>mini(ff,i,uf)).join('')}</div><p class="mut cred">${esc(cred(ff)||'Fotos: Mundoexa')}.</p><a class="bt" href="#multimedia">Ver todas las fotos y videos</a></section>
@@ -924,6 +939,7 @@ function equipo(){
  <section><h2>Temporada por temporada</h2>${tabla('<th>Año</th>'+COLS.map(c=>`<th>${c[1]}</th>`).join(''),arbol(ms,0,'',[])+`<tr class="tot"><td>Total</td>${fila(ms)}</tr>`)}
  <p class="nota">Abrí un año para ver torneo, categoría y fecha. Fair play suma 1 por amarilla, 3 por azul y 10 por roja. Dif. es la diferencia de gol menos el fair play.</p></section>`}
 
+const tablero=u=>{const n=Math.max(8,Math.min(17,u.r.length)),g=String(Math.max(u.gf,u.gc)).length,f=(a,b)=>`<div data-fin="${esc(a.toUpperCase().slice(0,n).padEnd(n)+String(b).padStart(g))}">${Array.from({length:n+g},(_,i)=>`<span class="fl${i<n?'':' go'}">${'<s><u></u></s>'.repeat(4)}</span>`).join('')}</div>`;return `<div class="tant" id="tant" data-n="${n}" style="--n:${n+g+1.6}" aria-hidden="true">${f('Gasistas',u.gf)}${f(u.r,u.gc)}</div>`};
 function jugadores(){
  const cien=[...PJ].filter(x=>x[1]>=100).sort((a,b)=>b[1]-a[1]);
  const ev=E.filter(e=>pasa(e.m)),f=hay();if(f&&S.int==='PJ')S.int='Goles';
@@ -1240,16 +1256,38 @@ let tel=0;document.addEventListener('click',ev=>{const a=ev.target.closest('.top
  const z=document.createElement('div');z.className='telon';z.innerHTML='<i></i><i></i>';document.body.append(z);const p=v=>({transform:`translateX(${v}%) skewX(-10deg)`}),e='cubic-bezier(.6,0,.35,1)';
  const an=$$('i',z).map((x,j)=>x.animate([{...p(-125),easing:e},{...p(0),offset:.42},{...p(0),offset:.56,easing:e},p(125)],{duration:640,delay:j*60,fill:'both'}));
  setTimeout(()=>{location.hash=a.hash},350);an[1].finished.catch(()=>{}).then(()=>{z.remove();tel=0})},true);
+/* tanteador: las chapitas giran hasta el resultado */
+const tantea=()=>{const z=$('#tant');if(!z||z._m)return;z._m=1;const n=+z.dataset.n,L='ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',az=k=>Math.floor(Math.random()*k),fi=[...z.children].map(d=>[...d.dataset.fin]);
+ const fija=(c,x)=>{const u=$$('u',c);u[0].textContent=u[1].textContent=x;c._c=x},paso=async(c,x,ms)=>{const u=$$('u',c),s=$$('s',c);u[0].textContent=u[3].textContent=x;u[1].textContent=u[2].textContent=c._c;c._c=x;await s[2].animate([{transform:'rotateX(0)'},{transform:'rotateX(-90deg)'}],{duration:ms/2,easing:'ease-in'}).finished;await s[3].animate([{transform:'rotateX(90deg)'},{transform:'rotateX(0)'}],{duration:ms/2,easing:'ease-out'}).finished;u[1].textContent=x};
+ const todo=()=>[...z.children].forEach((d,y)=>$$('.fl',d).forEach(async(c,i)=>{const go=i>=n,x=fi[y][i];if(x===' '){fija(c,x);return}c._c=' ';await new Promise(q=>setTimeout(q,i*16));for(let k=go?15+y*5+i-n:4+i*.6+az(4);k>0;k--){if(!z.isConnected)return;await paso(c,go?String(az(10)):L[az(L.length)],80)}await paso(c,x,180)}));
+ if(QUIETA){[...z.children].forEach((d,y)=>$$('.fl',d).forEach((c,i)=>fija(c,fi[y][i])));return}
+ const ob=new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){ob.disconnect();todo()}},{threshold:.6});ob.observe(z)};
+/* tela de la camiseta: el ruedo queda un poco atrás cuando se mueve y se acomoda */
+const pano=(w,gi,im)=>{const c=document.createElement('canvas'),g=c.getContext('webgl',{premultipliedAlpha:true,antialias:true});if(!g||QUIETA)return null;c.className='pano';const A=16,Z=26,P=[],I=[];for(let j=0;j<=Z;j++)for(let i=0;i<=A;i++)P.push(i/A,j/Z);for(let j=0;j<Z;j++)for(let i=0;i<A;i++){const a=j*(A+1)+i;I.push(a,a+1,a+A+1,a+1,a+A+2,a+A+1)}
+ const sh=(k,s)=>{const o=g.createShader(k);g.shaderSource(o,s);g.compileShader(o);return o},p=g.createProgram();
+ g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;uniform float s,o,t;varying vec2 v;varying float k;void main(){v=a;float h=a.y*a.y,q=a.y*8.-t*5.+a.x*4.;float x=a.x-.5+s*h+o*sin(q)*a.y,y=a.y-.5+o*.5*cos(q*.8)*h;k=o*cos(q)*a.y*7.+s*(a.x-.5)*a.y*3.;gl_Position=vec4(x*1.6,-y*1.9,0.,1.);}'));
+ g.attachShader(p,sh(g.FRAGMENT_SHADER,'precision mediump float;uniform sampler2D A,B;uniform float f;varying vec2 v;varying float k;void main(){vec4 c=texture2D(A,v);if(f>0.){vec2 q=(v-.5)*vec2(.9025,1.);float d=(q.x*.985+q.y*.174)/1.063+.5,p=f*1.24-.12;c=mix(texture2D(B,v),c,clamp((d-p+.09)/.18,0.,1.));}gl_FragColor=vec4(c.rgb*(1.+min(k,0.))+max(k,0.)*c.a*.5,c.a);}'));
+ g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return null;g.useProgram(p);const u={};['s','o','t','f','A','B'].forEach(n=>u[n]=g.getUniformLocation(p,n));g.uniform1i(u.B,1);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(P),g.STATIC_DRAW);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(p,0,'a');const la=g.getAttribLocation(p,'a');g.enableVertexAttribArray(la);g.vertexAttribPointer(la,2,g.FLOAT,false,0,0);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+ const T=new Map,tx=m=>{const k=m.currentSrc||m.src;if(T.has(k))return T.get(k);if(!m.complete||!m.naturalWidth)return null;const x=g.createTexture();g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,x);[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR]].forEach(([a,b])=>g.texParameteri(g.TEXTURE_2D,a,b));g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,m);T.set(k,x);return x};
+ gi.append(c);let v=0,va=null,s=0,vs=0,o=0,ul=0,on=0,ult='';const cae=()=>{on=0;gi.classList.remove('tl');c.remove()};c.addEventListener('webglcontextlost',cae);
+ const f=t=>{if(!c.isConnected)return;if(!on)return;const dt=Math.min(.034,Math.max(.001,(t-ul)/1000));ul=t;if(va===null)va=v;const ve=Math.max(-5,Math.min(5,(v-va)/dt));va=v;
+  /* un resorte solo, corto y bien amortiguado */
+  vs+=(ve*.34-s*85-vs*9)*dt;s=Math.max(-.045,Math.min(.045,s+vs*dt));o+=(Math.min(.0055,Math.abs(ve)*.004+Math.abs(vs)*.018)-o)*Math.min(1,dt*(3));if(Math.abs(s)<2e-4&&Math.abs(vs)<2e-3&&o<1.5e-4){s=vs=o=0}
+  const i=Math.min(im.length-2,Math.floor(v)),e=v-i,q=e===1?[im[i+1],im[i+1],0]:[im[i],im[i+1],e];let a,b;try{a=tx(q[0]);b=e>0&&e<1?tx(q[1]):a}catch(x){cae();return}
+  gi.classList.toggle('tl',!!(a&&b));const d=Math.min(2,devicePixelRatio||1),W=Math.round(c.clientWidth*d),H=Math.round(c.clientHeight*d),key=[v,s,o,W,H,q[0].src,!!b].join();
+  if(a&&b&&key!==ult){ult=key;if(c.width!==W||c.height!==H){c.width=W;c.height=H}g.viewport(0,0,W,H);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,b);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,a);g.uniform1f(u.s,s);g.uniform1f(u.o,o);g.uniform1f(u.t,t/1000%1000);g.uniform1f(u.f,q[2]);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.drawElements(g.TRIANGLES,I.length,g.UNSIGNED_SHORT,0);c.style.transform=`translate(-50%,-50%) perspective(900px) rotateY(${Math.sin((e===1?0:e)*Math.PI)*-16}deg)`}requestAnimationFrame(f)};
+ new IntersectionObserver(e=>{const x=e[e.length-1].isIntersecting;if(x&&!on){on=1;ul=performance.now();requestAnimationFrame(f)}else if(!x)on=0}).observe(w);
+ return{ve:x=>{v=x},toca:x=>{vs+=x}}};
 /* camiseta que se transforma */
-const morf=()=>{const z=$('#evol');if(!z||z._m)return;z._m=1;const w=$('.morf',z),gi=$('.gi',w),im=$$('img',gi),mk=$$('[data-mf]',z),N=K.length-1;const cual=(i,e)=>`img/casaca-${K[i].id}${e?'-espalda':''}.webp?4`;let v=0,an=0,act=-1,esp=false,base=false,x0=null,v0,mov=0;
+const morf=()=>{const z=$('#evol');if(!z||z._m)return;z._m=1;const w=$('.morf',z),gi=$('.gi',w),im=$$('img',gi),mk=$$('[data-mf]',z),N=K.length-1;const cual=(i,e)=>`img/casaca-${K[i].id}${e?'-espalda':''}.webp?4`;let v=0,an=0,act=-1,esp=false,base=false,x0=null,v0,mov=0;const pn=pano(w,gi,im);
  const ficha=k=>{if(k===act)return;act=k;const c=K[k];$('.mfp b',z).textContent=c.y;$('.mfp p',z).textContent=c.x;$('.an',w).textContent=c.y;
   $('.mfp .fila',z).innerHTML=(c.e?`<button class="bt" data-vuelta>${esp?'Ver el frente':'Ver la espalda'}</button>`:'')+(c.a?`<a class="bt" href="#multimedia" data-cas="${c.a}">Ver las fotos de ${c.a}</a>`:c.p?`<a class="bt" href="#partidos" data-casp="${c.p}">Ver los partidos de ${c.p}</a>`:'');
   mk.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));const o=$('.evo',z),l=mk[k].parentNode;if(o.scrollWidth>o.clientWidth+4)o.scrollTo({left:l.offsetLeft-o.offsetLeft-o.clientWidth/2+l.offsetWidth/2,behavior:QUIETA?'auto':'smooth'})};
- const pinta=x=>{v=lim(x,0,N);if(esp!==base){esp=base;im.forEach((m,i)=>m.src=cual(i,base));const t=$('[data-vuelta]',z);if(t)t.textContent=base?'Ver el frente':'Ver la espalda'}const i=Math.min(N-1,Math.floor(v)),f=v-i,p=f*124-12;
+ const pinta=x=>{v=lim(x,0,N);if(pn)pn.ve(v);if(esp!==base){esp=base;im.forEach((m,i)=>m.src=cual(i,base));const t=$('[data-vuelta]',z);if(t)t.textContent=base?'Ver el frente':'Ver la espalda'}const i=Math.min(N-1,Math.floor(v)),f=v-i,p=f*124-12;
   im.forEach((m,k)=>{const s=k===i&&f<1||k===i+1&&f>0;m.style.visibility=s?'visible':'hidden';if(!s)return;const g=k===i?`linear-gradient(100deg,#0000 ${p-9}%,#000 ${p+9}%)`:`linear-gradient(100deg,#000 ${p-9}%,#0000 ${p+9}%)`,q=(k===i?f===0:f===1)?'none':g;m.style.maskImage=m.style.webkitMaskImage=q;m.style.transform=`translateX(-50%) perspective(900px) rotateY(${Math.sin(f*Math.PI)*-16}deg)`});ficha(Math.round(v))};
  const va=b=>{cancelAnimationFrame(an);if(QUIETA)return pinta(b);const a=v,D=300+Math.min(900,Math.abs(b-a)*200),t0=performance.now(),f=t=>{const p=lim((t-t0)/D,0,1),e=p<.5?2*p*p:1-(2-2*p)**2/2;pinta(a+(b-a)*e);if(p<1)an=requestAnimationFrame(f)};an=requestAnimationFrame(f)};
  const gira=async()=>{const k=Math.round(v);if(!K[k].e||gi._g)return;if(v!==k)pinta(k);gi._g=1;const y=(a,b,e)=>gi.animate([{transform:`perspective(1100px) rotateY(${a}deg)`},{transform:`perspective(1100px) rotateY(${b}deg)`}],{duration:QUIETA?0:e?380:260,easing:e?'cubic-bezier(.1,.7,.3,1.2)':'ease-in',fill:'both'}).finished;
-  const n=!esp,pre=new Image;pre.src=`img/casaca-${K[k].id}${n?'-espalda':''}.webp?4`;await Promise.all([y(0,90),pre.decode().catch(()=>{})]);im[k].src=pre.src;esp=n;const bt=$('[data-vuelta]',z);if(bt)bt.textContent=n?'Ver el frente':'Ver la espalda';await y(-90,0,1);gi.getAnimations().forEach(a=>a.cancel());gi._g=0};
+  const n=!esp,pre=new Image;pre.src=`img/casaca-${K[k].id}${n?'-espalda':''}.webp?4`;await Promise.all([y(0,90),pre.decode().catch(()=>{})]);im[k].src=pre.src;esp=n;const bt=$('[data-vuelta]',z);if(bt)bt.textContent=n?'Ver el frente':'Ver la espalda';if(pn)pn.toca(.16);await y(-90,0,1);gi.getAnimations().forEach(a=>a.cancel());gi._g=0};
  const todas=async bt=>{if(gi._g||z._t)return;z._t=1;base=!base;bt.textContent=base?'Ver todas de frente':'Dar vuelta todas';bt.setAttribute('aria-pressed',base);const cu=Math.round(v);if(v!==cu){cancelAnimationFrame(an);const q=base;base=esp;pinta(cu);base=q}
   const uno=async(m,i)=>{const p=new Image;p.src=cual(i,base);const e=!QUIETA,A=(a,b,x)=>m.animate([{transform:`perspective(500px) rotateY(${a}deg)`},{transform:`perspective(500px) rotateY(${b}deg)`}],{duration:e?(x?300:200):0,delay:x||!e?0:i*55,easing:x?'cubic-bezier(.1,.7,.3,1.2)':'ease-in',fill:'both'}).finished;await Promise.all([A(0,90),p.decode().catch(()=>{})]);m.src=p.src;await A(-90,0,1);m.getAnimations().forEach(a=>{if(!(a instanceof CSSTransition))a.cancel()})};
   await Promise.all([esp!==base?gira():0,...mk.map((b,i)=>uno($('img',b),i))]);im.forEach((m,i)=>m.src=cual(i,base));z._t=0};
@@ -1283,7 +1321,7 @@ const tela=k=>{const c=document.createElement('canvas'),g=c.getContext('webgl',{
   g.uniform2f(ur,W,H);g.uniform2f(um,mx,my);g.uniform1f(ut,T);g.uniform1f(uk,f);g.uniform1f(uy,c.getBoundingClientRect().top-b.top);g.drawArrays(g.TRIANGLES,0,3)};
  o.pon=z=>{io.disconnect();o.z=z;const d=document.createElement('div');d.className='flam';d.append(c);z.prepend(d);const mv=e=>{const b=z.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;ob=1},no=()=>ob=0;z.addEventListener('pointermove',mv,{passive:true});z.addEventListener('pointerdown',mv,{passive:true});z.addEventListener('pointerleave',no);z.addEventListener('pointercancel',no);z.addEventListener('pointerup',e=>{if(e.pointerType==='touch')no()});io.observe(z)};return o};
 const flamea=()=>{if(QUIETA)return;for(const[k,q]of[['hero','#hero'],['ver','#view .franja.ver:not(.anio)']]){const z=$(q);if(!z||z._f)continue;z._f=1;if(!telas.has(k))telas.set(k,tela(k));telas.get(k)?.pon(z)}};
-const arma=()=>{morf();carrera();flamea()};new MutationObserver(arma).observe(V,{childList:true});arma()};arranca()})();
+const arma=()=>{tantea();morf();carrera();flamea()};new MutationObserver(arma).observe(V,{childList:true});arma()};arranca()})();
 </script>
 </body>
 </html>
