@@ -489,13 +489,65 @@ const TITULOS=[{a:'2013',t:'Clausura',c:'E',x:'5 a 3 en la final contra Equipo C
    Los números que no estén acá no se muestran. Para sumar uno: '4':'Apellido, Nombre', */
 const CAMISETAS={'10':'Santocono, Sebastián','7':'Pérez, Federico','11':'Pepe, Juan Ignacio','9':'Schiavoni, Emiliano','5':'Cabañes, Lucas','3':'Rabaglia, Nicolás',D:'Diamante, Nicolás','8':'Spinelli, Marcos','2':'Seijal, Lucas','6':'Ouzande, Tomás',M:'Meoli, Lucas Pablo',G:'Briganti, Tomás'};
 /* CAMISETAS25: lo mismo para 2024 y 2025, que tenían otro plantel. Las camisetas rotaban, por eso algunos van con letra y no con número. */
-const CAMISETAS25={'10':'Santocono, Sebastián','7':'Pérez, Federico','9':'Schiavoni, Emiliano','11':'La Rocca, Leandro','16':'Riveira, Franco','5':'Cabañes, Lucas','17':'Camerlingo, Germán',R:'Raffa, Lucas',V:'Vázquez, Juan Manuel',N:'Nievas Rovea, Marcos',B:'Rabaglia, Nicolás',O:'Ouzande, Tomás',D:'Diamante, Nicolás',Z:'Mercadé, Christian',G:'Briganti, Tomás',J:'Passaglia, Pablo',A:'López Pedraza, Agustín',L:'González, Lautaro',W:'Camerlingo, Germán',M:'Vázquez, Juan Manuel',K:'González, Lautaro'};
+const CAMISETAS25={'10':'Santocono, Sebastián','7':'Pérez, Federico','9':'Schiavoni, Emiliano','11':'La Rocca, Leandro','16':'Riveira, Franco','5':'Cabañes, Lucas','17':'Camerlingo, Germán',R:'Raffa, Lucas',V:'Vázquez, Juan Manuel',N:'Nievas Rovea, Marcos',B:'Rabaglia, Nicolás',O:'Ouzande, Tomás',D:'Diamante, Nicolás',Z:'Mercadé, Christian',G:'Briganti, Tomás',J:'Passaglia, Pablo',A:'López Pedraza, Agustín',L:'González, Lautaro',W:'Camerlingo, Germán',M:'Vázquez, Juan Manuel',K:'González, Lautaro',F:'Falistocco, Emiliano',P:'Prado, Martín',E:'Oroña, Javier'};
 /* QUIENES: fecha del partido, número de foto y camisetas que se leen en ella */
 const QUIENES={
-'2013-12-14':{2:'7',4:'7',5:'7',6:'7'},
+'2012-04-14':{1:'10',6:'11',8:'11 10',9:'11',15:'10',17:'10 P',20:'10 F',21:'9'},
+'2012-04-28':{7:'9',16:'9',17:'7',31:'7',41:'11',45:'7',49:'11',56:'9',82:'7',83:'7',88:'7',89:'11'},
+'2012-06-30':{1:'10 11 9',2:'11',3:'11',4:'11',6:'9',13:'11',14:'9',16:'10'},
+'2012-09-22':{6:'9',10:'10 11',12:'10',13:'7',15:'10',16:'9',17:'10',18:'10',25:'7',33:'9',34:'11',36:'10',38:'10'},
+'2012-09-29':{3:'7',6:'10',8:'10',10:'P',16:'P'},
+'2013-04-20':{2:'7',18:'10'},
+'2013-06-15':{4:'10',6:'11',8:'9',11:'10',14:'9',17:'11',19:'9',20:'7',24:'7',27:'9',29:'9'},
+'2013-09-22':{10:'11',14:'11'},
+'2013-10-14':{2:'7 10 V',5:'7',6:'7',7:'9',9:'11',10:'9',11:'9',13:'11',14:'11',15:'11',16:'11',18:'7',21:'11'},
+'2013-10-19':{2:'11',7:'10',8:'10',9:'9',10:'7',11:'9',12:'7',13:'7',14:'9',15:'10',18:'11',19:'9',22:'P',23:'9',24:'9',27:'9',29:'11',30:'9',37:'11',40:'11',48:'7'},
+'2013-11-16':{1:'11',3:'11',4:'7',5:'9',6:'F',7:'F',12:'V',17:'11',18:'11',19:'7 11',20:'11 7',21:'7',26:'9 7',27:'11',28:'10',29:'9',30:'9',31:'7',32:'9',36:'F',37:'F',39:'F',40:'7',44:'10 9',52:'10'},
+'2013-12-07':{2:'F',4:'F',9:'F',10:'F P',13:'F',14:'10',18:'P'},
+'2014-03-15':{2:'7',13:'F'},
+'2014-05-03':{3:'9',4:'9',7:'F',8:'7',15:'10',17:'7',18:'7',22:'F',23:'V',24:'10',25:'10',26:'V',28:'F'},
+'2014-05-17':{1:'9 10 11 F V P',2:'11',4:'10',5:'9',8:'7',11:'11',12:'9',17:'7',23:'10 11 9',25:'7',28:'V',30:'9',33:'9',34:'9 F V',36:'11 V',37:'11',38:'11 V',39:'F 7'},
+'2014-05-31':{1:'9',3:'9',8:'9',10:'10',18:'9',20:'9',22:'10',25:'10',29:'P',30:'9',31:'7',43:'F',48:'11',50:'9',51:'9 7',52:'7',53:'F'},
+'2014-06-20':{1:'9',2:'11 F',3:'F 11',4:'F 11',6:'9',7:'7',8:'7',9:'10',10:'F',12:'9 F',13:'9 F',14:'10',15:'7',16:'11',17:'11',22:'7',25:'11',26:'11',29:'9',32:'11',34:'11',37:'11',38:'11',39:'7',41:'F',43:'F',44:'F',45:'9',46:'9',49:'7',51:'V'},
+'2014-07-19':{1:'7',5:'11',6:'11 10',9:'11',14:'10',15:'10',19:'7',21:'P',26:'P',27:'P',32:'7',33:'9',36:'V',37:'V',38:'9',41:'9',42:'9 V',44:'V',45:'V',47:'9',49:'11'},
+'2014-07-26':{3:'10',4:'10',5:'10 11',8:'7',9:'11',10:'11',13:'10',15:'11',17:'10',18:'F',19:'F',22:'10',24:'7',25:'7',26:'7',27:'10',28:'9 10',29:'7',32:'7',34:'11',37:'9 7',40:'7 11',43:'9',47:'7',49:'9',52:'9',55:'11',56:'10',58:'11',65:'F',66:'11',70:'10 9',73:'11',74:'11',75:'11',77:'11',78:'7'},
+'2014-10-11':{1:'9',3:'9',5:'10 11',9:'7',10:'7',11:'7',12:'7',13:'7',14:'9',16:'9',17:'9',19:'10',21:'7',24:'7',25:'7',26:'9',28:'9',34:'F 7',38:'10',44:'F'},
+'2014-10-25':{1:'9',2:'11',3:'11',4:'7',5:'9',6:'V',10:'9',18:'V',21:'V',22:'11',23:'V',26:'7',29:'V',32:'7',33:'7'},
+'2014-11-15':{1:'P',2:'P',4:'V',7:'P',8:'10',11:'10',14:'F',18:'V'},
+'2015-03-28':{1:'P',3:'10',4:'10',6:'9',8:'10',9:'7',17:'10',18:'P',21:'9',23:'9',24:'7',25:'10',33:'F',44:'V'},
+'2015-04-18':{7:'V'},
+'2015-08-15':{11:'10',15:'7',16:'7',17:'7',26:'11'},
+'2015-09-13':{5:'11 V',6:'7',12:'9',13:'7',14:'P',18:'P'},
+'2015-10-11':{4:'9 V',6:'11 V',7:'11 V',8:'V 11',12:'9 V',13:'10',15:'F',20:'10',21:'V',23:'V',24:'10 11'},
+'2016-04-09':{3:'7',11:'10',14:'V 7',34:'V'},
+'2016-06-18':{3:'7',10:'V',11:'11',15:'V',16:'7',18:'10 V',20:'11',28:'7',29:'7',40:'9 7 F',42:'9',55:'9',56:'F',57:'F',61:'9',63:'11',64:'V',67:'V',68:'V',69:'V',72:'11',75:'11',76:'11'},
+'2016-06-25':{10:'7',15:'7',19:'11',24:'10'},
+'2016-07-08':{1:'9',2:'11',4:'9',7:'11 9',12:'9',13:'9 11',14:'9',16:'9 10 F'},
+'2016-07-09':{6:'10',15:'10'},
+'2016-07-23':{1:'11',7:'7',8:'P'},
+'2016-09-17':{4:'9',6:'9',7:'9',8:'7',14:'11 10'},
+'2016-11-12':{1:'9',5:'9',16:'V',19:'9',36:'7 P',37:'7 P',38:'7 P',39:'7 P',41:'9',44:'7'},
+'2017-03-25':{1:'7',3:'P',5:'P',6:'10',9:'7',17:'9',20:'11',23:'V',24:'7',34:'V',36:'V',40:'E',42:'11'},
+'2017-04-08':{1:'9 10 E 7 11 F'},
+'2017-04-22':{1:'P F',2:'F',3:'E',5:'7',6:'11',8:'11',12:'11',13:'7',17:'11',19:'11',21:'F 7',23:'E',25:'7',26:'7',28:'7',31:'11',33:'7',34:'E F',35:'7',38:'7',39:'11 F',40:'7',42:'11',45:'7'},
+'2017-05-25':{6:'7',21:'7',26:'10',28:'10',33:'10',36:'9',47:'F'},
+'2017-07-29':{1:'9',3:'11',4:'11',6:'7',8:'7',9:'7',14:'7',15:'10 9',19:'7',20:'11',21:'10',22:'7',23:'11',24:'11',25:'7 11'},
+'2017-10-07':{9:'7',11:'F'},
+'2017-10-14':{1:'7',4:'F',5:'11',6:'F 9',7:'F',8:'7'},
+'2017-11-18':{1:'10',2:'10',4:'10',5:'E',8:'10',9:'7',11:'10',12:'7'},
+'2017-11-25':{2:'7',5:'7',6:'7'},
+'2018-03-10':{5:'7',10:'9',11:'9',13:'11',14:'7',15:'7',16:'11',20:'11',21:'7',22:'10'},
+'2018-03-24':{1:'V 9 10 11 7 F',3:'10',6:'9 10',7:'F',8:'9',10:'F',12:'F',14:'7 9',15:'10',16:'V',17:'V',21:'9',22:'10',23:'7'},
+'2018-05-12':{1:'7',2:'9',3:'9',6:'V',18:'V',19:'V',22:'E',24:'9 V',26:'10',27:'F',28:'F',29:'9',32:'P'},
+'2018-06-02':{2:'7',3:'10',5:'10',7:'10',9:'11',11:'10',12:'9',13:'F',14:'F',17:'10 F',18:'F'},
+'2018-06-16':{1:'7',2:'F',3:'F',6:'V',9:'9',10:'9'},
+'2018-08-20':{2:'9',3:'10',4:'10',7:'7 11',8:'7',9:'7',10:'7'},
+'2013-12-14':{2:'7',4:'7',5:'7',6:'7',9:'7',21:'7',22:'7',23:'7',31:'7',38:'10',39:'7',58:'7',64:'10',86:'9',99:'11 P',114:'7',115:'7',116:'7'},
+'2019-03-16':{1:'10',2:'7 F',3:'F',4:'7 10',5:'7 11',6:'G',7:'10',8:'11',9:'G',10:'G',11:'F',12:'7',13:'10',14:'16',15:'16 9 V'},
 '2024-08-03':{1:'10 W',2:'10',3:'10 11 7 16 G M W',5:'7',6:'10',7:'7 W',8:'7',9:'7',10:'W',11:'W',12:'16 7',13:'16',14:'16',15:'10',16:'16',17:'16 7',18:'11 16',19:'M',20:'G W',21:'M',22:'10 16 7 G',23:'11 M',25:'16',26:'16',27:'16',28:'M W G',29:'16',30:'G',31:'7 G'},
 '2024-08-17':{1:'10 7 11 Z W A L M'},
 '2024-09-07':{1:'W G',2:'10 G',3:'G',6:'10 G',7:'Z G',8:'Z G',9:'Z G',10:'7',11:'7',12:'11',13:'G',15:'10',16:'10',17:'10',18:'Z',19:'Z',20:'M',21:'G',22:'G',23:'10',24:'10 G',25:'11 10 G',26:'11 M',27:'Z'},
+'2024-09-14':{1:'9',2:'7',3:'10 7',4:'9',5:'9',6:'9 7',7:'7 9',8:'G',9:'9',10:'7',11:'9',12:'9',13:'7 11',14:'11'},
 '2024-09-21':{1:'9 7',2:'7 9',3:'7',4:'17 7',6:'16 G',7:'16 11 G',8:'7 G',9:'7 11',10:'17',11:'17',12:'7',13:'7',14:'16 11',15:'G',16:'G',17:'10',18:'16',19:'7 17'},
 '2024-09-28':{1:'17',2:'9',3:'G',4:'10 G',5:'11 17',7:'17 10',8:'17',9:'7',10:'7',11:'10 G',12:'10 G',13:'11',14:'17 10',15:'9',16:'G',17:'7 G'},
 '2024-10-19':{1:'10 7 11 16 17 Z V G',2:'10 7 11 17 G',3:'17 G',4:'17 V G',5:'17 G',6:'7',7:'V 7',9:'11',11:'G',12:'17 11 G',13:'10',14:'7 10',16:'10',17:'17',18:'17',19:'17',20:'11 G',21:'7',22:'16',23:'16',24:'16',26:'7',27:'Z',28:'Z'},
@@ -528,10 +580,64 @@ const QUIENES={
 '2026-11-07':{1:'8 7 2',2:'8 7',3:'7',4:'8',5:'2',6:'8',7:'7',8:'7',9:'2',10:'2',11:'2',12:'7',13:'6 3',15:'D',17:'D'}
 };
 const FOTOS=[
-{d:'2013-12-14', n:7, c:'Mundoexa', k:'Campeones de la E', mini:1},
+{d:'2012-04-14', n:28, c:'Guga Fotos del Exa', mini:1},
+{d:'2012-04-28', n:93, c:'Guga Fotos del Exa', mini:1},
+{d:'2012-06-30', n:18, c:'Guga Fotos del Exa', mini:1},
+{d:'2012-09-22', n:39, c:'Guga Fotos del Exa', mini:1},
+{d:'2012-09-29', n:20, c:'Guga Fotos del Exa', mini:1},
+{d:'2013-04-20', n:24, c:'Guga Fotos del Exa', mini:1},
+{d:'2013-06-15', n:32, c:'Guga Fotos del Exa', mini:1},
+{d:'2013-09-22', n:19, c:'Guga Fotos del Exa', mini:1},
+{d:'2013-10-14', n:24, c:'Guga Fotos del Exa', mini:1},
+{d:'2013-10-19', n:48, c:'Guga Fotos del Exa', mini:1},
+{d:'2013-11-16', n:53, c:'Guga Fotos del Exa', mini:1},
+{d:'2013-12-07', n:22, c:'Guga Fotos del Exa', mini:1},
+{d:'2014-03-15', n:14, c:'Guga Fotos del Exa', mini:1},
+{d:'2014-05-03', n:29, c:'Guga Fotos del Exa', mini:1},
+{d:'2014-05-17', n:52, c:'Guga Fotos del Exa', mini:1},
+{d:'2014-05-31', n:55, c:'Guga Fotos del Exa', mini:1},
+{d:'2014-06-20', n:52, c:'Guga Fotos del Exa', mini:1},
+{d:'2014-07-19', n:49, c:'Guga Fotos del Exa', mini:1},
+{d:'2014-07-26', n:83, c:'Guga Fotos del Exa', mini:1},
+{d:'2014-10-11', n:44, c:'Guga Fotos del Exa', mini:1},
+{d:'2014-10-25', n:36, c:'Guga Fotos del Exa', mini:1},
+{d:'2014-11-15', n:25, c:'Guga Fotos del Exa', mini:1},
+{d:'2015-03-14', n:32, c:'Guga Fotos del Exa', mini:1},
+{d:'2015-03-28', n:44, c:'Guga Fotos del Exa', mini:1},
+{d:'2015-04-18', n:8, c:'Guga Fotos del Exa', mini:1},
+{d:'2015-08-15', n:40, c:'Guga Fotos del Exa', mini:1},
+{d:'2015-09-13', n:18, c:'Guga Fotos del Exa', mini:1},
+{d:'2015-10-11', n:24, c:'Guga Fotos del Exa', mini:1},
+{d:'2015-12-05', n:1, c:'Guga Fotos del Exa', mini:1},
+{d:'2016-04-09', n:35, c:'Guga Fotos del Exa', mini:1},
+{d:'2016-06-18', n:81, c:'Guga Fotos del Exa', mini:1},
+{d:'2016-06-25', n:30, c:'Guga Fotos del Exa', mini:1},
+{d:'2016-07-08', n:21, c:'Guga Fotos del Exa', mini:1},
+{d:'2016-07-09', n:15, c:'Guga Fotos del Exa', mini:1},
+{d:'2016-07-23', n:10, c:'Guga Fotos del Exa', mini:1},
+{d:'2016-09-17', n:17, c:'Guga Fotos del Exa', mini:1},
+{d:'2016-11-12', n:49, c:'Guga Fotos del Exa', mini:1},
+{d:'2017-03-25', n:51, c:'Guga Fotos del Exa', mini:1},
+{d:'2017-04-08', n:1, c:'Guga Fotos del Exa', mini:1},
+{d:'2017-04-22', n:45, c:'Guga Fotos del Exa', mini:1},
+{d:'2017-05-25', n:53, c:'Guga Fotos del Exa', mini:1},
+{d:'2017-07-29', n:25, c:'Guga Fotos del Exa', mini:1},
+{d:'2017-10-07', n:13, c:'Guga Fotos del Exa', mini:1},
+{d:'2017-10-14', n:9, c:'Guga Fotos del Exa', mini:1},
+{d:'2017-11-18', n:12, c:'Guga Fotos del Exa', mini:1},
+{d:'2017-11-25', n:10, c:'Guga Fotos del Exa', mini:1},
+{d:'2018-03-10', n:29, c:'Guga Fotos del Exa', mini:1},
+{d:'2018-03-24', n:23, c:'Guga Fotos del Exa', mini:1},
+{d:'2018-05-12', n:34, c:'Guga Fotos del Exa', mini:1},
+{d:'2018-06-02', n:19, c:'Guga Fotos del Exa', mini:1},
+{d:'2018-06-16', n:10, c:'Guga Fotos del Exa', mini:1},
+{d:'2018-08-20', n:10, c:'Guga Fotos del Exa', mini:1},
+{d:'2013-12-14', n:125, c:'Mundoexa y Guga Fotos del Exa', k:'Campeones de la E', mini:1},
+{d:'2019-03-16', n:15, c:'Ramiro Alfano, para Mundoexa', mini:1},
 {d:'2024-08-03', n:32, c:'Mundoexa', mini:1},
 {d:'2024-08-17', n:1, c:'Mundoexa', mini:1},
 {d:'2024-09-07', n:27, c:'Mundoexa', mini:1},
+{d:'2024-09-14', n:14, c:'Mundoexa', mini:1},
 {d:'2024-09-21', n:19, c:'Mundoexa', mini:1},
 {d:'2024-09-28', n:17, c:'Mundoexa', mini:1},
 {d:'2024-10-19', n:28, c:'Mundoexa', mini:1},
@@ -613,7 +719,8 @@ const guan=j=>ARQUEROS.includes(j)?dib('guante','Arquero'):'';
 const DIBU={Goles:'0 0 100 100',Amarillas:'0 0 70 100',Azules:'0 0 70 100',Rojas:'0 0 70 100'};
 const icos=(t,n)=>`<svg class="ic" viewBox="${DIBU[t]}" aria-hidden="true"><use href="#i-${t}"/></svg>`.repeat(n)+`<span class="vo"> ${pl(n,...UNO[t])}</span>`;
 const quien=(m,...ts)=>{const l=ts.flatMap(t=>agrupa(m.e.filter(e=>e.i===t),e=>e.j).map(([j,n])=>`<span><a href="#jugador-${sJ.get(j)}">${esc(nom(j))}</a>${icos(t,n)}</span>`));return l.length?`<span class="qs">${l.join(' ')}</span>`:''};
-const fk=m=>m.f||m.d,FT=new Map(FOTOS.map(x=>[x.d,x])),arch=(d,i)=>`fotos/${d}/${String(i).padStart(2,'0')}.webp`;
+/* días con dos partidos: de cuál de los dos son las fotos */
+const SOLO={"2014-07-19": "Experiencia", "2018-05-12": "La Carlota", "2022-10-15": "Doping"},fk=m=>m.f||(SOLO[m.d]&&SOLO[m.d]!==m.r?m.d+'-otro':m.d),FT=new Map(FOTOS.map(x=>[x.d,x])),arch=(d,i)=>`fotos/${d}/${String(i).padStart(2,'0')}.webp`;
 const cuantas=x=>pl(x.n,'foto','fotos')+(x.v?' y '+pl(x.v,'video','videos'):''),cred=x=>x.c?'Fotos: '+x.c:'';
 /* el reproductor se carga recién al tocar, para no frenar la página */
 const YT=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname);
@@ -628,7 +735,7 @@ const galeria=(m,de)=>{const x=FT.get(fk(m));if(!x)return '';const T=x.n+(x.v||0
 const detalle=m=>([quien(m,'Goles'),quien(m,'Amarillas','Azules','Rojas')].filter(x=>x).map(x=>`<p>${x}</p>`).join('')||'<p>Sin goles ni tarjetas cargados con nombre.</p>')+video(m)+galeria(m);
 const X=COPAS.map(m=>({...m,a:m.d.slice(0,4),s:m.gf>m.gc?'G':m.gf<m.gc?'P':'E'}));
 const copa=(m,tit)=>`<details class="pt"><summary><span class="r ${m.s}" title="${{G:'Ganado',E:'Empatado',P:'Perdido'}[m.s]}">${m.s}</span><span><b>${esc(tit||m.r)}</b><span class="tg">${m.x?`<em>${esc(m.x)}</em>`:''}<em>Partido completo</em>${FT.has(fk(m))?`<em>${cuantas(FT.get(fk(m)))}</em>`:''}</span><small>${esc(m.t)} ${m.a}</small></span><span class="num">${m.gf} - ${m.gc}</span></summary><div class="mas"><p>Este partido no suma en las estadísticas.</p>${video(m)}${galeria(m)}${sR.has(m.r)?`<p class="mut" style="margin-top:12px"><a href="#rival-${sR.get(m.r)}">Historial contra ${esc(m.r)}</a></p>`:''}</div></details>`;
-const partido=(m,sub,tit)=>`<details class="pt"><summary><span class="r ${m.s}" title="${{G:'Ganado',E:'Empatado',P:'Perdido'}[m.s]}">${m.s}</span><span><b>${esc(tit||m.r)}${m.ff==='Final'&&m.s==='G'?dib('copa','Final ganada'):''}${FT.get(m.d)?.k?dib('copa'):''}</b>${FT.has(m.d)||VIDEOS[m.d]?`<span class="tg">${FT.get(m.d)?.k?`<em>${esc(FT.get(m.d).k)}</em>`:''}${VIDEOS[m.d]?'<em>Partido completo</em>':''}${FT.has(m.d)?`<em>${cuantas(FT.get(m.d))}</em>`:''}</span>`:''}<small>${sub||`${dia(m)}, ${esc(comp(m))}, ${esc(fech(m))}`}</small></span><span class="num">${m.gf} - ${m.gc}</span></summary><div class="mas">${detalle(m)}<p class="mut">${esc(cancha(m))}. <a href="#rival-${sR.get(m.r)}">Historial contra ${esc(m.r)}</a></p></div></details>`;
+const partido=(m,sub,tit)=>`<details class="pt"><summary><span class="r ${m.s}" title="${{G:'Ganado',E:'Empatado',P:'Perdido'}[m.s]}">${m.s}</span><span><b>${esc(tit||m.r)}${m.ff==='Final'&&m.s==='G'?dib('copa','Final ganada'):''}${FT.get(fk(m))?.k?dib('copa'):''}</b>${FT.has(fk(m))||VIDEOS[m.d]?`<span class="tg">${FT.get(fk(m))?.k?`<em>${esc(FT.get(fk(m)).k)}</em>`:''}${VIDEOS[m.d]?'<em>Partido completo</em>':''}${FT.has(fk(m))?`<em>${cuantas(FT.get(fk(m)))}</em>`:''}</span>`:''}<small>${sub||`${dia(m)}, ${esc(comp(m))}, ${esc(fech(m))}`}</small></span><span class="num">${m.gf} - ${m.gc}</span></summary><div class="mas">${detalle(m)}<p class="mut">${esc(cancha(m))}. <a href="#rival-${sR.get(m.r)}">Historial contra ${esc(m.r)}</a></p></div></details>`;
 const ranking=(rows,href,mx=Math.max(1,...rows.map(r=>r[1])))=>{return `<ol class="rk">${rows.map(([n,v,l,p],i)=>`<li><a href="#${href(n)}"><span class="o">${p??i+1}</span><b>${esc(l||n)}${guan(n)}</b><span><i style="--v:${v/mx*100}"></i></span><span class="num">${v}</span></a></li>`).join('')}</ol>`};
 const porAno=(rows,mx,txt,clic)=>`<div class="anos">${rows.map(([a,v])=>`<button ${clic?`data-ano="${a}" aria-pressed="${S.y===a}" title="Ver solo ${a}"`:'disabled style="cursor:default;color:inherit"'}>${txt(v)}<i style="--v:${v/mx*100}"></i>${a}</button>`).join('')}</div>`;
 const tabla=(h,b)=>`<div class="sc"><table><thead><tr>${h}</tr></thead><tbody>${b}</tbody></table></div>`;
@@ -691,7 +798,7 @@ function laminas(y){
  if(g){const f=FT.get(g.d);lam(f?'negro confoto':'amarillo',`<h2>El mejor triunfo</h2><span class="num med">${g.gf} - ${g.gc}</span><p><b>${esc(g.r)}</b>, ${dia(g)}. ${esc(comp(g))}.</p>`,f&&[g.d,1])}
  if(o.am+o.az+o.rj){const tj=[['#f9e31c','#10140e',o.am,'amarillas','amarilla'],['#1f5fc4','#fff',o.az,'azules','azul'],['#c4281f','#fff',o.rj,'rojas','roja']],am=agrupa(ms.flatMap(m=>m.e).filter(e=>e.i==='Amarillas'&&e.j!=='NO IDENTIFICADO'),e=>e.j);
   lam('blanco',`<h2>Las tarjetas</h2><div class="tarjs">${tj.map(([b,c,n,p,s])=>`<div><b style="background:${b};color:${c}">${n}</b>${n===1?s:p}</div>`).join('')}</div>${am.length?`<p>${am.filter(x=>x[1]===am[0][1]).length>1?'Los más amonestados fueron':'El más amonestado fue'} ${esc(y2(am.filter(x=>x[1]===am[0][1]).slice(0,4).map(x=>nom(x[0]))))}, con ${pl(am[0][1],'amarilla','amarillas')}.</p>`:''}`)}
- const fs=ms.map(m=>FT.get(m.d)).filter(x=>x&&x.mini);
+ const fs=ms.map(m=>FT.get(fk(m))).filter(x=>x&&x.mini);
  if(fs.length){const q=[];for(let k=0;q.length<12&&k<40;k++){const x=fs[k%fs.length],n=2+Math.floor(k/fs.length)*3;if(n<=x.n)q.push([x,n-1])}
   lam('negro',`<h2>${fs.reduce((a,x)=>a+x.n,0)} fotos</h2><div class="mosa">${q.map(([x,i])=>{const f=Math.ceil((x.n+(x.v||0))/4);return `<i style="background-image:url(fotos/${x.d}/mini.webp);background-size:${400}% ${f*100}%;background-position:${(i%4)/3*100}% ${f>1?Math.floor(i/4)/(f-1)*100:0}%"></i>`}).join('')}</div>`)}
  lam('verde',`<img class="esc" alt="" src="${$('#esc').src}"><h2>Nos vemos en ${+y+1}</h2><div class="fila"><button class="bt" data-comparte="${y}">Compartir</button><button class="bt" data-lam="0">Ver de nuevo</button></div>`);
@@ -762,7 +869,7 @@ function jugadores(){
  ${sin&&!S.q?`<p class="nota">Además hay ${pl(sin,...UNO[S.int])} sin jugador identificado.</p>`:''}</section>
  ${rows.length?`<section><h2>Todos los números</h2>${ordenable(f?'jf':'j',cols,rows,f?1:2)}<p class="nota">${f?'Los partidos jugados y los promedios no aparecen con filtros, porque en el Excel los PJ se cargan como total histórico.':'Tocá un encabezado para ordenar o un nombre para ver su ficha.<span class="solo-celu">Deslizá la tabla para ver más columnas.</span>'}</p></section>`:''}`}
 
-const MF=new Map(FOTOS.map(x=>[x.d,C.find(m=>m.d===x.d)||X.find(m=>m.f===x.d)]));
+const MF=new Map(FOTOS.map(x=>[x.d,C.find(m=>fk(m)===x.d)||X.find(m=>m.f===x.d)]));
 function jugador(j){
  const ev=E.filter(e=>e.j===j&&pasa(e.m)),f=hay(),p=PJ.get(j),t=TIPOS.map(i=>suma(ev.filter(e=>e.i===i))),g=ev.filter(e=>e.i==='Goles'),u=i=>UNO[TIPOS[i]][t[i]===1?0:1];
  const an=[...new Set(C.map(m=>m.a))].map(a=>[a,suma(g.filter(e=>e.m.a===a))]),i0=an.findIndex(x=>x[1]),i1=an.findLastIndex(x=>x[1]),ar=an.slice(i0,i1+1);
@@ -772,7 +879,7 @@ function jugador(j){
  return `<div class="ficha"><div class="cabv"><a class="lk" href="#jugadores">Volver a jugadores</a><h1>${esc(nom(j))}${guan(j)}</h1></div>
  <section style="padding-top:22px">${datos([...(!f&&p?[[p,'partidos jugados']]:[]),[t[0],u(0)],...(!f&&p?[[dec(t[0]/p),'goles por partido']]:[]),[t[1],u(1)],[t[2],u(2)],[t[3],u(3)]])}</section></div>
  ${!f&&BOT.has(j)?`<section class="bots"><h2>${BOT.get(j).length===1?'Botín':'Botines'} de oro</h2>${botines(BOT.get(j))}</section>`:''}
- ${fo.length?`<section><h2>Sus fotos</h2><div class="alb">${grilla(fo.map(({d,n})=>mini(FT.get(d),n-1,MF.get(d),j)))}<p class="mut cred">De la más nueva a la más vieja. Fotos: Mundoexa.</p></div></section>`:''}
+ ${fo.length?`<section><h2>Sus fotos</h2><div class="alb">${grilla(fo.map(({d,n})=>mini(FT.get(d),n-1,MF.get(d),j)))}<p class="mut cred">De la más nueva a la más vieja. Fotos: Mundoexa y Guga Fotos del Exa.</p></div></section>`:''}
  ${g.length?`<div class="dos"><section><h2>Goles por año</h2>${porAno(ar,Math.max(...ar.map(x=>x[1])),String)}</section><section><h2>A quién le hizo más</h2>${ranking(riv,r=>'rival-'+sR.get(r))}</section></div>`:''}
  ${pts.length?`<section><h2>Partidos con goles o tarjetas</h2>${pts.slice(0,S.lim).map(m=>partido(m,`${que(m)}<br>${dia(m)}, ${esc(comp(m))}, ${esc(fech(m))}`)).join('')}${mas(pts.length)}</section>`:`<p class="vacio">No tiene goles ni tarjetas ${f?'con estos filtros':'cargados'}.</p>`}`}
 const mas=n=>n>S.lim?`<button class="bt" data-mas style="margin-top:14px">Ver ${Math.min(40,n-S.lim)} más de ${n-S.lim}</button>`:'';
@@ -796,7 +903,7 @@ function rival(r){
 /* fotos y videos por año, torneo y fecha, del más nuevo al más viejo */
 function multimedia(){
  const jun=(v,f)=>{const g=new Map();for(const x of v){const k=f(x);g.set(k,[...(g.get(k)||[]),x])}return [...g]};
- const todo=[...C.filter(m=>VIDEOS[m.d]||FT.has(m.d)),...X].sort((a,b)=>cmp(b.d,a.d)),tor=m=>m.a+'|'+(m.v?m.t:comp(m)),q=S.mt||'',pj=S.mj||'',vf=pj?'fotos':S.mv||'';
+ const todo=[...C.filter(m=>VIDEOS[m.d]||FT.has(fk(m))),...X].sort((a,b)=>cmp(b.d,a.d)),tor=m=>m.a+'|'+(m.v?m.t:comp(m)),q=S.mt||'',pj=S.mj||'',vf=pj?'fotos':S.mv||'';
  const vs=todo.filter(m=>(!q||q===m.a||q===tor(m))&&(vf!=='fotos'||FT.has(fk(m)))&&(!pj||(fotosDe.get(pj)||[]).some(x=>x.d===fk(m)))&&(vf!=='videos'||m.v||VIDEOS[m.d]));
  const uno=m=>{const x=vf!=='fotos'&&(m.v||VIDEOS[m.d]),f=vf!=='videos'&&FT.get(fk(m)),c=m.v?m.x||'':`${/^\d+$/.test(m.ff)?'Fecha\u00a0'+m.ff:esc(m.ff)}, ${dia(m)}`;
   return `<article class="${f?'con':''}${x?'':' solo'}">${x?`<a class="yt" href="https://www.youtube.com/watch?v=${x[0]}" target="_blank" rel="noopener" data-yt="${x[0]}" data-m="${m.gf} - ${m.gc}" aria-label="Ver el partido contra ${esc(m.r)}, ${esc(comp2(m))}"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${x[0]}/hqdefault.jpg"><span>${x[1]}</span></a>`:''}<div class="tx"><h4>${esc(m.r)}, ${m.gf} - ${m.gc}</h4><small>${c}${f?`${c?'. ':''}${f.k?esc(f.k)+'. ':''}${(pj?pl(fotosDe.get(pj).filter(y=>y.d===fk(m)).length,'foto','fotos'):cuantas(f)).replace(/(\d) /g,'$1\u00a0')}`:''}</small></div>${f?`<div class="alb">${galeria(m,pj)}</div>`:''}</article>`};
@@ -897,7 +1004,7 @@ const pasaF=k=>{if(!vs)return ver(vd,vn+k);const i=vs.findIndex(x=>x.d===vd&&x.n
 let tk='';const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.cssText=e.target.dataset.s;tio.unobserve(e.target)}}),{root:$('#visor'),rootMargin:'0px 300px'});
 const tira=()=>{const z=$('#vr'),k=vs?'j'+vs.map(x=>x.d+x.n).join():vd;if(k!==tk){tk=k;const x=FT.get(vd),l=vs||Array.from({length:x.n+(x.v||0)},(_,i)=>({d:vd,n:i+1}));z.innerHTML=l.map(q=>mini(FT.get(q.d),q.n-1,MF.get(q.d)||X.find(m=>m.f===q.d)).replace('data-foto=','data-tira=').replace(' style="',' data-s="')).join('');z.querySelectorAll('button').forEach(b=>tio.observe(b))}
  let a=null;z.querySelectorAll('button').forEach(b=>{const s=b.dataset.tira===vd&&+b.dataset.n===vn;s?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');if(s)a=b});return a};
-function ver(d,n){const x=FT.get(d),m=M.find(m=>m.d===d)||X.find(m=>m.f===d),T=x.n+(x.v||0),im=$('#vi'),vv=$('#vv');vd=d;vn=(n-1+T)%T+1;const es=vn>x.n,t=es?`video ${vn-x.n} de ${x.v}`:`foto ${vn} de ${x.n}`;
+function ver(d,n){const x=FT.get(d),m=M.find(m=>fk(m)===d)||X.find(m=>m.f===d),T=x.n+(x.v||0),im=$('#vi'),vv=$('#vv');vd=d;vn=(n-1+T)%T+1;const es=vn>x.n,t=es?`video ${vn-x.n} de ${x.v}`:`foto ${vn} de ${x.n}`;
  vv.pause();im.hidden=es;vv.hidden=!es;if(es){vv.src=`fotos/${d}/v${String(vn-x.n).padStart(2,'0')}.mp4`;vv.play().catch(()=>{})}else{vv.removeAttribute('src');im.src=arch(d,vn);im.alt=`Gasistas contra ${m.r}, ${t}`}
  $('#vt').innerHTML=`<b>Gasistas ${m.gf} - ${m.gc} ${esc(m.r)}</b><span>${dia(m)}, ${vs?`foto ${vs.findIndex(q=>q.d===vd&&q.n===vn)+1} de ${vs.length}`:t}${x.c&&!x.p?.includes(vn)?'. '+esc(cred(x)):''}</span>`;
  $('#vq').innerHTML=es?'':enFoto(d,vn).map(j=>`<a href="#jugador-${sJ.get(j)}">${esc(nom(j))}</a>`).join('');$('#vb').hidden=es;$('#vb').style.display=es?'none':'';if(!es){$('#vb').href=im.src;$('#vb').download=`gasistas-${d}-${String(vn).padStart(2,'0')}.webp`;$('#vf').src=im.src}window.GAS.lupa?.();
